@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Водне поло Харківщини — портал (демо)</title>
+<meta name="claude:search" content="Демо-портал федерації водного поло: головна з каруселлю, результатами, турнірною таблицею й новинами, сторінка матчу з протоколом і графіками, профіль гравця зі статистикою, карта сайту. Світлий стриманий стиль, плаваюча скляна шапка, емблеми клубів. Схоже на сайти спортивних ліг на кшталт Прем'єр-ліги.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+
+body{margin:0;background:#FFFFFF}
+a{color:#0A2A5E;text-decoration:none}a:hover{color:#1D1D1F}
+.row{transition:background .15s ease}.row:hover{background:#F5F5F7}
+.lift{transition:transform .25s ease,box-shadow .25s ease}.lift:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.08)}
+.fade{animation:fade .45s ease both}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.growUp{transform-origin:bottom center;animation:growUp .7s cubic-bezier(.2,.7,.2,1) both}@keyframes growUp{from{transform:scaleY(0)}}
+.grow{transform-origin:left center;animation:grow .7s cubic-bezier(.2,.7,.2,1) both}.growR{transform-origin:right center;animation:grow .7s cubic-bezier(.2,.7,.2,1) both}@keyframes grow{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion: reduce){.row,.lift{transition:none}.lift:hover{transform:none}.fade,.grow,.growR{animation:none}}
+.nl{transition:background .15s ease,color .15s ease}.nl:hover{color:#1D1D1F;background:rgba(15,23,42,0.05)}
+@media (prefers-reduced-motion: reduce){.nl{transition:none}}
+
+
+body{margin:0;background:#FFFFFF}
+a{color:#0A2A5E;text-decoration:none}a:hover{color:#1D1D1F}
+.grow{transform-origin:left center;animation:grow .8s cubic-bezier(.2,.7,.2,1) both}@keyframes grow{from{transform:scaleX(0)}}
+.growUp{transform-origin:bottom center;animation:growUp .8s cubic-bezier(.2,.7,.2,1) both}@keyframes growUp{from{transform:scaleY(0)}}
+.row{transition:background .15s ease}.row:hover{background:#F5F5F7}
+@media (prefers-reduced-motion: reduce){.grow,.growUp{animation:none}.row{transition:none}}
+.nl{transition:background .15s ease,color .15s ease}.nl:hover{color:#1D1D1F;background:rgba(15,23,42,0.05)}
+@media (prefers-reduced-motion: reduce){.nl{transition:none}}
+
+
+body{margin:0;background:#FFFFFF}
+a{color:#0A2A5E;text-decoration:none}a:hover{color:#1D1D1F}
+.lift{transition:transform .25s ease,box-shadow .25s ease}.lift:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.08)}
+.row{transition:background .15s ease}.row:hover{background:#F5F5F7}
+.fade{animation:fade .5s ease both}@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.btn{transition:background .2s ease,color .2s ease}
+@media (prefers-reduced-motion: reduce){.lift,.row,.btn{transition:none}.lift:hover{transform:none}.fade{animation:none}}
+.nl{transition:background .15s ease,color .15s ease}.nl:hover{color:#1D1D1F;background:rgba(15,23,42,0.05)}
+@media (prefers-reduced-motion: reduce){.nl{transition:none}}
+
+
+body{margin:0;background:#FFFFFF}
+a{color:#0A2A5E}a:hover{color:#1D1D1F}
+
+</style>
+<script src="dc.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="tpl-home">
+<div style="font-family: Inter, -apple-system, system-ui, sans-serif; color: #1D1D1F; background: #FFFFFF; -webkit-font-smoothing: antialiased; position: relative;">
+
+<header style="position: sticky; top: 0; z-index: 5; padding: 12px 24px 0;">
+<div style="max-width: 1240px; margin: 0 auto; min-height: 56px; padding: 6px 8px 6px 14px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(242,243,247,0.78) 100%); backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px); border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 0 0 1px rgba(15,23,42,0.07), 0 10px 30px -12px rgba(15,23,42,0.18);">
+<a href="#home" style="display: flex; align-items: center; gap: 10px; color: #1D1D1F;">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><defs><linearGradient id="nv-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A549C"></stop><stop offset="1" stop-color="#0A2A5E"></stop></linearGradient></defs><rect width="30" height="30" rx="9" fill="url(#nv-mark)"></rect><path d="M7 18c2.7-2.3 5.3-2.3 8 0s5.3 2.3 8 0" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path><circle cx="15" cy="11" r="2.8" fill="#FFFFFF"></circle></svg>
+<span style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: -0.02em;">Водне поло Харківщини</span>
+</a>
+<nav aria-label="Головне меню" style="display: flex; flex-wrap: wrap; gap: 2px; font-size: 14px; font-weight: 500; letter-spacing: -0.005em;">
+<a href="#home" aria-current="page" style="padding: 7px 12px; border-radius: 10px; color: #1D1D1F; font-weight: 600; background: rgba(15,23,42,0.06);">Головна</a>
+<a href="#match" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Матчі</a>
+<a href="#tables" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Таблиці</a>
+<a href="#clubs" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Клуби</a>
+<a href="#player" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Гравці</a>
+<a href="#stats" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Статистика</a>
+<a href="#news" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Новини</a>
+<a href="#sitemap" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Федерація</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 4px;">
+<a href="#" class="nl" aria-label="Мова: українська. Перейти на англійську" style="padding: 7px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #6E6E73;">UK</a>
+<button type="button" class="nl" onClick="{{toggleSearch}}" aria-label="Пошук" aria-expanded="{{searchOpenStr}}" style="width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #1D1D1F; cursor: pointer; background: transparent; border: 0;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5.5"></circle><path d="M11 11l4 4" stroke-linecap="round"></path></svg></button>
+<a href="#" style="margin-left: 4px; padding: 8px 16px; border-radius: 11px; font-size: 14px; font-weight: 500; color: #FFFFFF; background: #1D1D1F;">Увійти</a>
+</div>
+</div>
+<template data-sc="if" value="{{searchOpen}}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="border-top: 1px solid #E8E8ED; background: #FFFFFF;">
+<div style="max-width: 760px; margin: 0 auto; padding: 24px 32px 32px; display: flex; flex-direction: column; gap: 16px;">
+<label for="q" style="font-size: 13px; color: #6E6E73;">Пошук по гравцях, клубах, матчах і документах</label>
+<input id="q" type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Наприклад, Ді Фульвіо або Pro Recco" style="font: inherit; font-size: 22px; padding: 12px 0; border: 0; border-bottom: 1px solid #D2D2D7; outline: none; background: transparent; color: #1D1D1F;">
+<div style="display: flex; flex-direction: column;">
+<template data-sc="for" list="{{hits}}" as="h" hint-placeholder-count="4">
+<a href="{{h.href}}" class="row" style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 8px; border-radius: 10px; color: #1D1D1F;"><span style="font-weight: 500;">{{h.name}}</span><span style="font-size: 13px; color: #6E6E73;">{{h.type}}</span></a>
+</template>
+<template data-sc="if" value="{{noHits}}" hint-placeholder-val="{{ false }}"><p style="margin: 8px; font-size: 14px; color: #6E6E73;">Нічого не знайдено.</p></template>
+</div>
+</div>
+</div>
+</template>
+</header>
+
+<main>
+<section aria-roledescription="карусель" aria-label="Головні події" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 32px;">
+<template data-sc="if" value="{{s0}}" hint-placeholder-val="{{ true }}">
+<div class="fade" style="display: flex; flex-wrap: wrap; align-items: center; gap: 56px; min-height: 460px;">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; align-items: center; gap: 16px;"><svg role="img" aria-label="Емблема Pro Recco" width="56" height="63.0" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="cr-PR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A78DB"></stop><stop offset="1" stop-color="#163E86"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#cr-PR)"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">PR</text></svg><span style="font-size: 15px; color: #86868B;">vs</span><svg role="img" aria-label="Емблема Ferencváros" width="56" height="63.0" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="cr-FTC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F9E57"></stop><stop offset="1" stop-color="#145C30"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#cr-FTC)"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">FTC</text></svg></div>
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8A6D3B;">Матч туру · Вища ліга</span>
+<h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 72px; line-height: 1.02; letter-spacing: -0.035em;">Pro Recco — Ferencváros</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.45; color: #6E6E73;">Субота, 10 січня, 15:00. Лідер приймає першого переслідувача.</p>
+<div role="timer" aria-label="До початку матчу" style="display: flex; gap: 28px; font-variant-numeric: tabular-nums;">
+<template data-sc="for" list="{{countdown}}" as="u" hint-placeholder-count="4">
+<span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-family: 'Inter Tight', sans-serif; font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1;">{{u.v}}</span><span style="font-size: 12px; color: #86868B;">{{u.l}}</span></span>
+</template>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 4px;">
+<a href="#match" class="btn" style="background: #0A2A5E; color: #FFFFFF; font-size: 15px; font-weight: 500; padding: 12px 24px; border-radius: 980px;">Центр матчу</a>
+<a href="#" style="font-size: 15px; font-weight: 500;">Додати в календар ›</a>
+</div>
+</div>
+<figure style="margin: 0; position: relative; overflow: hidden; background: #E8E8ED; flex: 1 1 560px; aspect-ratio: 4 / 3; border-radius: 28px;"><img src="img/arena.jpg" alt="Арена чемпіонату світу з водного поло, Будапешт 2017" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"><figcaption style="position: absolute; right: 12px; bottom: 10px; font-size: 11px; color: #FFFFFF; background: rgba(0,0,0,0.5); padding: 3px 8px; border-radius: 6px;">Фото: Cutkiller2018 · CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>
+</div>
+</template>
+<template data-sc="if" value="{{s1}}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="display: flex; flex-wrap: wrap; align-items: center; gap: 56px; min-height: 460px;">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8A6D3B;">Жіноча ліга</span>
+<h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 64px; line-height: 1.04; letter-spacing: -0.035em;">[Заголовок про жіночу лігу]</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.45; color: #6E6E73;">[Короткий підзаголовок новини.]</p>
+<a href="#" class="btn" style="align-self: flex-start; background: #0A2A5E; color: #FFFFFF; font-size: 15px; font-weight: 500; padding: 12px 24px; border-radius: 980px;">Читати</a>
+</div>
+<figure style="margin: 0; position: relative; overflow: hidden; background: #E8E8ED; flex: 1 1 560px; aspect-ratio: 4 / 3; border-radius: 28px;"><img src="img/gk.jpg" alt="Воротарка блокує кидок" style="width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;"><figcaption style="position: absolute; right: 12px; bottom: 10px; font-size: 11px; color: #FFFFFF; background: rgba(0,0,0,0.5); padding: 3px 8px; border-radius: 6px;">Фото: Flying Cloud · CC BY 2.0, Wikimedia Commons</figcaption></figure>
+</div>
+</template>
+<template data-sc="if" value="{{s2}}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="display: flex; flex-wrap: wrap; align-items: center; gap: 56px; min-height: 460px;">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8A6D3B;">Молодь і розвиток</span>
+<h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 64px; line-height: 1.04; letter-spacing: -0.035em;">Набір у спортивні школи</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.45; color: #6E6E73;">Де і з якого віку почати займатися водним поло в Харківській області.</p>
+<a href="#" class="btn" style="align-self: flex-start; background: #0A2A5E; color: #FFFFFF; font-size: 15px; font-weight: 500; padding: 12px 24px; border-radius: 980px;">Як почати</a>
+</div>
+<figure style="margin: 0; position: relative; overflow: hidden; background: #E8E8ED; flex: 1 1 560px; aspect-ratio: 4 / 3; border-radius: 28px;"><img src="img/g124.jpg" alt="Гравець у басейні під час гри" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"><figcaption style="position: absolute; right: 12px; bottom: 10px; font-size: 11px; color: #FFFFFF; background: rgba(0,0,0,0.5); padding: 3px 8px; border-radius: 6px;">Фото: Voltmetro · CC0, Wikimedia Commons</figcaption></figure>
+</div>
+</template>
+<div style="display: flex; align-items: center; gap: 16px; margin-top: 28px;">
+<button type="button" onClick="{{prevSlide}}" aria-label="Попередній слайд" class="btn" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #D2D2D7; background: #FFFFFF; cursor: pointer; font-size: 16px; color: #1D1D1F;">‹</button>
+<div style="display: flex; gap: 8px;">
+<template data-sc="for" list="{{dots}}" as="d" hint-placeholder-count="3">
+<button type="button" onClick="{{d.pick}}" aria-label="{{d.label}}" aria-current="{{d.cur}}" style="width: {{d.w}}; height: 8px; border-radius: 4px; border: 0; padding: 0; cursor: pointer; background: {{d.bg}}; transition: width .3s ease;"></button>
+</template>
+</div>
+<button type="button" onClick="{{nextSlide}}" aria-label="Наступний слайд" class="btn" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #D2D2D7; background: #FFFFFF; cursor: pointer; font-size: 16px; color: #1D1D1F;">›</button>
+</div>
+</section>
+
+<section id="results" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 80px; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
+<div role="group" aria-label="Категорія" style="display: flex; flex-wrap: wrap; background: #F5F5F7; border-radius: 980px; padding: 4px;">
+<template data-sc="for" list="{{cats}}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" class="btn" style="font: inherit; font-size: 13px; font-weight: 500; padding: 8px 16px; min-height: 36px; border: 0; border-radius: 980px; cursor: pointer; background: {{c.bg}}; color: {{c.fg}}; box-shadow: {{c.sh}};">{{c.label}}</button>
+</template>
+</div>
+<div style="display: flex; align-items: center; gap: 8px;">
+<button type="button" onClick="{{prevRound}}" aria-label="Попередній тур" disabled="{{prevDis}}" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid #D2D2D7; background: #FFFFFF; cursor: pointer; color: {{prevC}};">‹</button>
+<span style="min-width: 150px; text-align: center; font-family: 'Inter Tight', sans-serif; font-size: 17px; font-weight: 600;">{{roundTitle}}</span>
+<button type="button" onClick="{{nextRound}}" aria-label="Наступний тур" disabled="{{nextDis}}" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid #D2D2D7; background: #FFFFFF; cursor: pointer; color: {{nextC}};">›</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px;">
+<template data-sc="for" list="{{games}}" as="m" hint-placeholder-count="3">
+<a href="#match" class="lift fade" style="background: #F5F5F7; border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; color: #1D1D1F;">
+<span style="font-size: 12px; color: {{m.stColor}};">{{m.status}}</span>
+<span style="display: flex; justify-content: space-between; font-size: 16px; font-weight: {{m.hw}};"><span style="display: flex; align-items: center; gap: 10px;"><svg role="img" aria-label="Емблема {{m.hcr.name}}" width="22" height="24.8" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="{{m.hcr.gid}}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{m.hcr.c1}}"></stop><stop offset="1" stop-color="{{m.hcr.c2}}"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#{{m.hcr.gid}})"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="{{m.hcr.fs}}" fill="#FFFFFF">{{m.hcr.ini}}</text></svg><span>{{m.home}}</span></span><span style="font-variant-numeric: tabular-nums;">{{m.hs}}</span></span>
+<span style="display: flex; justify-content: space-between; font-size: 16px; font-weight: {{m.aww}};"><span style="display: flex; align-items: center; gap: 10px;"><svg role="img" aria-label="Емблема {{m.acr.name}}" width="22" height="24.8" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="{{m.acr.gid}}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{m.acr.c1}}"></stop><stop offset="1" stop-color="{{m.acr.c2}}"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#{{m.acr.gid}})"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="{{m.acr.fs}}" fill="#FFFFFF">{{m.acr.ini}}</text></svg><span>{{m.away}}</span></span><span style="font-variant-numeric: tabular-nums;">{{m.aw}}</span></span>
+</a>
+</template>
+</div>
+</section>
+
+<section id="tables" style="background: #F5F5F7;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px;">
+<h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 44px; font-weight: 600; letter-spacing: -0.03em;">{{catTitle}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px;">
+<template data-sc="for" list="{{leaders}}" as="l" hint-placeholder-count="3">
+<a href="#player" class="lift fade" style="background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 10px; color: #1D1D1F;">
+<span style="font-size: 14px; color: #6E6E73;">{{l.cat}}</span>
+<span style="font-family: 'Inter Tight', sans-serif; font-size: 72px; font-weight: 500; line-height: 1; letter-spacing: -0.04em; color: #0A2A5E;">{{l.v}}</span>
+<span style="font-size: 17px; font-weight: 600;">{{l.name}}</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #6E6E73;"><svg role="img" aria-label="Емблема {{l.cr.name}}" width="18" height="20.2" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="{{l.cr.gid}}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{l.cr.c1}}"></stop><stop offset="1" stop-color="{{l.cr.c2}}"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#{{l.cr.gid}})"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="{{l.cr.fs}}" fill="#FFFFFF">{{l.cr.ini}}</text></svg><span>{{l.club}} · {{l.unit}}</span></span>
+</a>
+</template>
+</div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 12px 28px 20px; overflow-x: auto;">
+<table style="width: 100%; min-width: 680px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums;">
+<caption style="text-align: left; padding: 16px 0 8px; font-size: 13px; color: #6E6E73;">Натисніть на заголовок колонки, щоб відсортувати</caption>
+<thead><tr style="font-size: 12px; color: #6E6E73; text-align: right;">
+<th style="padding: 12px 8px; text-align: left; font-weight: 500; width: 40px;">#</th><th style="padding: 12px 8px; text-align: left; font-weight: 500;">Клуб</th><th style="padding: 12px 8px; font-weight: 500;">І</th>
+<template data-sc="for" list="{{heads}}" as="hd" hint-placeholder-count="5">
+<th style="padding: 4px 2px; font-weight: 500;"><button type="button" onClick="{{hd.pick}}" aria-label="{{hd.aria}}" style="font: inherit; font-size: 12px; border: 0; background: transparent; cursor: pointer; padding: 8px 6px; border-radius: 8px; color: {{hd.c}}; font-weight: {{hd.w}};">{{hd.label}}{{hd.arrow}}</button></th>
+</template>
+<th style="padding: 12px 8px 12px 24px; font-weight: 500; text-align: left;">Форма</th>
+</tr></thead>
+<tbody>
+<template data-sc="for" list="{{table}}" as="r" hint-placeholder-count="6">
+<tr class="row" style="border-top: 1px solid #E8E8ED; text-align: right;">
+<td style="padding: 16px 8px; text-align: left; color: #6E6E73;">{{r.pos}}</td>
+<td style="padding: 12px 8px; text-align: left; font-weight: 600;"><span style="display: flex; align-items: center; gap: 12px;"><svg role="img" aria-label="Емблема {{r.cr.name}}" width="24" height="27.0" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="{{r.cr.gid}}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{r.cr.c1}}"></stop><stop offset="1" stop-color="{{r.cr.c2}}"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#{{r.cr.gid}})"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="{{r.cr.fs}}" fill="#FFFFFF">{{r.cr.ini}}</text></svg><span>{{r.club}}</span></span></td>
+<td style="padding: 16px 8px;">{{r.p}}</td><td style="padding: 16px 8px;">{{r.w}}</td><td style="padding: 16px 8px;">{{r.d}}</td><td style="padding: 16px 8px;">{{r.l}}</td><td style="padding: 16px 8px; color: #6E6E73;">{{r.gdTxt}}</td>
+<td style="padding: 16px 8px; font-weight: 600;">{{r.pts}}</td>
+<td style="padding: 16px 8px 16px 24px; text-align: left;"><span style="display: inline-flex; gap: 6px;" aria-label="{{r.formLabel}}"><template data-sc="for" list="{{r.form}}" as="f" hint-placeholder-count="5"><span title="{{f.t}}" style="width: 8px; height: 8px; border-radius: 50%; background: {{f.c}};"></span></template></span></td>
+</tr>
+</template>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="news" style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 32px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;">
+<h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 44px; font-weight: 600; letter-spacing: -0.03em;">Новини</h2>
+<div role="group" aria-label="Рубрика" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<template data-sc="for" list="{{tags}}" as="tg" hint-placeholder-count="5">
+<button type="button" onClick="{{tg.pick}}" aria-pressed="{{tg.on}}" class="btn" style="font: inherit; font-size: 13px; font-weight: 500; padding: 8px 14px; min-height: 36px; border-radius: 980px; cursor: pointer; border: 1px solid {{tg.bd}}; background: {{tg.bg}}; color: {{tg.fg}};">{{tg.label}}</button>
+</template>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px;">
+<a href="#" class="lift" style="flex: 1 1 480px; min-width: 0; background: #F5F5F7; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; color: #1D1D1F;">
+<figure style="margin: 0; position: relative; overflow: hidden; background: #E8E8ED; width: 100%; aspect-ratio: 16 / 9;"><img src="img/g215.jpg" alt="Команда святкує перемогу у фіналі" style="width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block;"><figcaption style="position: absolute; right: 12px; bottom: 10px; font-size: 11px; color: #FFFFFF; background: rgba(0,0,0,0.5); padding: 3px 8px; border-radius: 6px;">Фото: Voltmetro · CC0, Wikimedia Commons</figcaption></figure>
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px;">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A6D3B;">Головне</span>
+<strong style="font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em;">[Заголовок головної новини]</strong>
+<span style="font-size: 14px; color: #6E6E73;">[Дата]</span>
+</div>
+</a>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column;">
+<template data-sc="for" list="{{newsList}}" as="n" hint-placeholder-count="5">
+<a href="#" class="row fade" style="display: flex; flex-direction: column; gap: 6px; padding: 18px 12px; border-top: 1px solid #E8E8ED; border-radius: 12px; color: #1D1D1F;">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #8A6D3B;">{{n.tag}}</span>
+<span style="font-size: 17px; font-weight: 500; line-height: 1.35;">{{n.t}}</span>
+<span style="font-size: 13px; color: #86868B;">{{n.date}}</span>
+</a>
+</template>
+<a href="#" style="padding: 18px 12px; border-top: 1px solid #E8E8ED; font-size: 15px;">Усі новини ›</a>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #86868B;">Вища ліга: імена гравців і клубів реальні, рахунки та статистика вигадані для макета. Інші категорії — умовні.</p>
+</section>
+</main>
+
+<footer style="background: #F5F5F7; border-top: 1px solid #E8E8ED;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-direction: column; gap: 24px; font-size: 12px; color: #6E6E73;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 8px;"><strong style="color: #1D1D1F; font-weight: 600;">Змагання</strong><a href="#" style="color: #6E6E73;">Матчі</a><a href="#" style="color: #6E6E73;">Таблиці</a><a href="#" style="color: #6E6E73;">Статистика</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px;"><strong style="color: #1D1D1F; font-weight: 600;">Учасники</strong><a href="#" style="color: #6E6E73;">Клуби</a><a href="#" style="color: #6E6E73;">Гравці</a><a href="#" style="color: #6E6E73;">Молодь</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px;"><strong style="color: #1D1D1F; font-weight: 600;">Федерація</strong><a href="#" style="color: #6E6E73;">Документи</a><a href="#" style="color: #6E6E73;">Дисципліна</a><a href="#" style="color: #6E6E73;">Суддівство</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px;"><strong style="color: #1D1D1F; font-weight: 600;">Зв’язок</strong><a href="#" style="color: #6E6E73;">Контакти</a><a href="#" style="color: #6E6E73;">Партнери</a><a href="#" style="color: #6E6E73;">Для медіа</a></div>
+</div>
+<div style="border-top: 1px solid #D2D2D7; padding-top: 16px;">© Федерація водного поло Харківської області</div>
+</div>
+</footer>
+</div>
+</x-dc>
+</template>
+<template id="tpl-match">
+<div style="font-family: Inter, -apple-system, system-ui, sans-serif; color: #1D1D1F; background: #FFFFFF; -webkit-font-smoothing: antialiased;">
+
+<header style="position: sticky; top: 0; z-index: 5; padding: 12px 24px 0;">
+<div style="max-width: 1240px; margin: 0 auto; min-height: 56px; padding: 6px 8px 6px 14px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(242,243,247,0.78) 100%); backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px); border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 0 0 1px rgba(15,23,42,0.07), 0 10px 30px -12px rgba(15,23,42,0.18);">
+<a href="#home" style="display: flex; align-items: center; gap: 10px; color: #1D1D1F;">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><defs><linearGradient id="nv-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A549C"></stop><stop offset="1" stop-color="#0A2A5E"></stop></linearGradient></defs><rect width="30" height="30" rx="9" fill="url(#nv-mark)"></rect><path d="M7 18c2.7-2.3 5.3-2.3 8 0s5.3 2.3 8 0" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path><circle cx="15" cy="11" r="2.8" fill="#FFFFFF"></circle></svg>
+<span style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: -0.02em;">Водне поло Харківщини</span>
+</a>
+<nav aria-label="Головне меню" style="display: flex; flex-wrap: wrap; gap: 2px; font-size: 14px; font-weight: 500; letter-spacing: -0.005em;">
+<a href="#home" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Головна</a>
+<a href="#match" aria-current="page" style="padding: 7px 12px; border-radius: 10px; color: #1D1D1F; font-weight: 600; background: rgba(15,23,42,0.06);">Матчі</a>
+<a href="#tables" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Таблиці</a>
+<a href="#clubs" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Клуби</a>
+<a href="#player" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Гравці</a>
+<a href="#stats" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Статистика</a>
+<a href="#news" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Новини</a>
+<a href="#sitemap" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Федерація</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 4px;">
+<a href="#" class="nl" aria-label="Мова: українська. Перейти на англійську" style="padding: 7px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #6E6E73;">UK</a>
+<a href="#home" class="nl" aria-label="Пошук" style="width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #1D1D1F; cursor: pointer; background: transparent; border: 0;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5.5"></circle><path d="M11 11l4 4" stroke-linecap="round"></path></svg></a>
+<a href="#" style="margin-left: 4px; padding: 8px 16px; border-radius: 11px; font-size: 14px; font-weight: 500; color: #FFFFFF; background: #1D1D1F;">Увійти</a>
+</div>
+</div>
+</header>
+<div style="border-bottom: 1px solid #E8E8ED;">
+<nav aria-label="Хлібні крихти" style="max-width: 1200px; margin: 0 auto; padding: 0 32px; min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: #6E6E73;">
+<a href="#home">Головна</a><span>›</span><a href="#">Матчі</a><span>›</span><span>Вища ліга, 8 тур</span>
+</nav>
+</div>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 48px; display: flex; flex-direction: column; align-items: center; gap: 36px; text-align: center;">
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8A6D3B;">Чемпіонат області 2026/27 · Вища ліга · 8 тур</span>
+<span style="font-size: 15px; color: #6E6E73;">Субота, 20 грудня 2026, 15:00 · [Назва басейну], Харків</span>
+</div>
+<div style="width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 40px;">
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 16px; color: #1D1D1F;">
+<span style="filter: drop-shadow(0 8px 18px rgba(22,62,134,0.25));"><svg role="img" aria-label="Емблема Pro Recco" width="96" height="108.0" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="cr-PR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A78DB"></stop><stop offset="1" stop-color="#163E86"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#cr-PR)"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">PR</text></svg></span>
+<span style="font-family: 'Inter Tight', sans-serif; font-size: 32px; font-weight: 600; letter-spacing: -0.02em;">Pro Recco</span>
+<span style="font-size: 13px; color: #6E6E73;">1 місце · 21 очко</span>
+</a>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+<span class="fade" style="font-family: 'Inter Tight', sans-serif; font-size: 128px; font-weight: 500; line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums;">12<span style="color: #D2D2D7; padding: 0 0.12em;">:</span>9</span>
+<span style="font-size: 13px; color: #6E6E73;">Матч завершено</span>
+</div>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 16px; color: #1D1D1F;">
+<span style="filter: drop-shadow(0 8px 18px rgba(168,78,18,0.25));"><svg role="img" aria-label="Емблема Spandau 04" width="96" height="108.0" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="cr-S04" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8893F"></stop><stop offset="1" stop-color="#A84E12"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#cr-S04)"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">S04</text></svg></span>
+<span style="font-family: 'Inter Tight', sans-serif; font-size: 32px; font-weight: 600; letter-spacing: -0.02em;">Spandau 04</span>
+<span style="font-size: 13px; color: #6E6E73;">5 місце · 6 очок</span>
+</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; font-size: 14px;">
+<a href="#" style="border: 1px solid #0A2A5E; padding: 10px 20px; border-radius: 980px; font-weight: 500;">Протокол (PDF)</a>
+<button type="button" onClick="{{share}}" style="font: inherit; font-size: 14px; font-weight: 500; border: 1px solid #D2D2D7; background: #FFFFFF; color: #1D1D1F; padding: 10px 20px; border-radius: 980px; cursor: pointer;">Поділитися</button>
+<span role="status" style="min-width: 180px; color: #6E6E73;">{{shareMsg}}</span>
+</div>
+</section>
+
+<div style="position: sticky; top: 74px; z-index: 3; background: rgba(255,255,255,0.88); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid #E8E8ED; border-bottom: 1px solid #E8E8ED;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 10px 32px; display: flex; justify-content: center;">
+<div role="tablist" aria-label="Розділи матчу" style="display: flex; flex-wrap: wrap; background: #F5F5F7; border-radius: 980px; padding: 4px;">
+<template data-sc="for" list="{{tabs}}" as="tb" hint-placeholder-count="5">
+<button type="button" role="tab" aria-selected="{{tb.on}}" onClick="{{tb.pick}}" style="font: inherit; font-size: 14px; font-weight: 500; padding: 9px 18px; min-height: 38px; border: 0; border-radius: 980px; cursor: pointer; background: {{tb.bg}}; color: {{tb.fg}}; box-shadow: {{tb.sh}}; transition: background .2s ease, color .2s ease;">{{tb.label}}</button>
+</template>
+</div>
+</div>
+</div>
+
+<section style="background: #F5F5F7; min-height: 640px;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 80px;">
+
+<template data-sc="if" value="{{tProtocol}}" hint-placeholder-val="{{ true }}">
+<div class="fade" style="display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+<div role="group" aria-label="Команда" style="display: flex; background: #E8E8ED; border-radius: 980px; padding: 4px;">
+<template data-sc="for" list="{{teamTabs}}" as="tt" hint-placeholder-count="3">
+<button type="button" onClick="{{tt.pick}}" aria-pressed="{{tt.on}}" style="font: inherit; font-size: 13px; font-weight: 500; padding: 8px 16px; min-height: 36px; border: 0; border-radius: 980px; cursor: pointer; background: {{tt.bg}}; color: {{tt.fg}}; box-shadow: {{tt.sh}};">{{tt.label}}</button>
+</template>
+</div>
+<span style="font-size: 13px; color: #6E6E73;">Сортування: натисніть «№», «Голи» або «Вил.»</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); gap: 24px;">
+<template data-sc="for" list="{{shownTeams}}" as="t" hint-placeholder-count="2">
+<div class="fade" style="background: #FFFFFF; border-radius: 22px; padding: 32px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;">
+<h2 style="margin: 0; display: flex; align-items: center; gap: 14px; font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.02em;"><svg role="img" aria-label="Емблема {{t.cr.name}}" width="36" height="40.5" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="{{t.cr.gid}}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{t.cr.c1}}"></stop><stop offset="1" stop-color="{{t.cr.c2}}"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#{{t.cr.gid}})"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="{{t.cr.fs}}" fill="#FFFFFF">{{t.cr.ini}}</text></svg><span>{{t.name}}</span></h2>
+<span style="font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 500; color: #6E6E73;">{{t.score}}</span>
+</div>
+<div style="overflow-x: auto;">
+<table style="width: 100%; min-width: 460px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums;">
+<thead><tr style="font-size: 12px; color: #6E6E73; text-align: right;">
+<th style="padding: 4px 2px; text-align: left; font-weight: 500; width: 40px;"><button type="button" onClick="{{t.sortNo}}" style="font: inherit; font-size: 12px; border: 0; background: transparent; cursor: pointer; padding: 6px 4px; color: {{t.cNo}};">№{{t.aNo}}</button></th>
+<th style="padding: 10px 6px; text-align: left; font-weight: 500;">Гравець</th>
+<th style="padding: 4px 2px; font-weight: 500;"><button type="button" onClick="{{t.sortG}}" style="font: inherit; font-size: 12px; border: 0; background: transparent; cursor: pointer; padding: 6px 4px; color: {{t.cG}};">Голи{{t.aG}}</button></th>
+<th style="padding: 10px 6px; font-weight: 500;">З гри</th><th style="padding: 10px 6px; font-weight: 500;">Більш.</th><th style="padding: 10px 6px; font-weight: 500;">Пен.</th>
+<th style="padding: 4px 2px; font-weight: 500;"><button type="button" onClick="{{t.sortEx}}" style="font: inherit; font-size: 12px; border: 0; background: transparent; cursor: pointer; padding: 6px 4px; color: {{t.cEx}};">Вил.{{t.aEx}}</button></th>
+</tr></thead>
+<tbody>
+<template data-sc="for" list="{{t.players}}" as="p" hint-placeholder-count="7">
+<tr class="row" style="border-top: 1px solid #E8E8ED; text-align: right;">
+<td style="padding: 13px 6px; text-align: left; color: #86868B;">{{p.no}}</td>
+<td style="padding: 13px 6px; text-align: left;"><a href="#player" style="color: #1D1D1F; font-weight: 500;">{{p.name}}</a></td>
+<td style="padding: 13px 6px; font-weight: 600;">{{p.g}}</td><td style="padding: 13px 6px; color: #6E6E73;">{{p.f}}</td><td style="padding: 13px 6px; color: #6E6E73;">{{p.pp}}</td><td style="padding: 13px 6px; color: #6E6E73;">{{p.pen}}</td><td style="padding: 13px 6px; color: #6E6E73;">{{p.ex}}</td>
+</tr>
+</template>
+</tbody>
+</table>
+</div>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px solid #E8E8ED; padding-top: 16px; font-size: 14px; color: #6E6E73;">
+<span>Воротар: <span style="color: #1D1D1F;">{{t.gk}}</span>, пропущено {{t.ga}}</span>
+<span>Тренер: {{t.coach}}</span>
+</div>
+</div>
+</template>
+</div>
+</div>
+</template>
+
+<template data-sc="if" value="{{tFlow}}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 16px;">
+
+<div style="grid-column: 1 / -1; background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;"><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.015em;">Хід рахунку</h2><span style="font-size: 14px; color: #6E6E73;">Рахунок після кожного періоду</span></div>
+<div style="display: flex; gap: 16px; font-size: 13px; color: #6E6E73; align-items: center;"><span style="display: flex; align-items: center; gap: 6px;"><span style="width: 16px; height: 2px; background: #2E6BD1;"></span>Pro Recco</span><span style="display: flex; align-items: center; gap: 6px;"><span style="width: 16px; height: 2px; background: #E07A2E;"></span>Spandau 04</span></div>
+</div>
+<div role="status" style="min-height: 22px; font-size: 14px;">{{runReadout}}</div>
+<div style="position: relative;">
+<svg role="img" aria-label="{{runAria}}" viewBox="0 0 1000 260" style="width: 100%; height: auto; display: block; overflow: visible;">
+<template data-sc="for" list="{{runGrid}}" as="gy" hint-placeholder-count="4">
+<line x1="40" x2="880" y1="{{gy.y}}" y2="{{gy.y}}" stroke="#EEEEF0" stroke-width="1"></line>
+<text x="28" y="{{gy.ty}}" text-anchor="end" font-size="12" fill="#86868B">{{gy.v}}</text>
+</template>
+<line x1="{{runHx}}" x2="{{runHx}}" y1="16" y2="230" stroke="#1D1D1F" stroke-width="1" stroke-opacity="{{runHop}}"></line>
+<path d="{{runA}}" fill="none" stroke="#E07A2E" stroke-width="2.5" stroke-linejoin="round"></path>
+<path d="{{runH}}" fill="none" stroke="#2E6BD1" stroke-width="2.5" stroke-linejoin="round"></path>
+<template data-sc="for" list="{{runPts}}" as="rp" hint-placeholder-count="5">
+<circle cx="{{rp.x}}" cy="{{rp.ya}}" r="5" fill="#E07A2E" stroke="#FFFFFF" stroke-width="2"></circle>
+<circle cx="{{rp.x}}" cy="{{rp.yh}}" r="5" fill="#2E6BD1" stroke="#FFFFFF" stroke-width="2"></circle>
+<text x="{{rp.x}}" y="254" text-anchor="middle" font-size="12" fill="#86868B">{{rp.label}}</text>
+</template>
+<text x="896" y="{{runEndH}}" font-size="14" font-weight="600" fill="#1D1D1F">Pro Recco 12</text>
+<text x="896" y="{{runEndA}}" font-size="14" font-weight="600" fill="#1D1D1F">Spandau 04 9</text>
+</svg>
+<div style="position: absolute; left: -6.5%; right: 1.5%; top: 0; bottom: 10%; display: flex;">
+<template data-sc="for" list="{{runPts}}" as="rp" hint-placeholder-count="5">
+<button type="button" onMouseEnter="{{rp.enter}}" onFocus="{{rp.enter}}" onMouseLeave="{{rp.leave}}" onBlur="{{rp.leave}}" aria-label="{{rp.aria}}" style="flex: 1; border: 0; background: transparent; cursor: crosshair; padding: 0;"></button>
+</template>
+</div>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-direction: column; gap: 4px;"><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.015em;">Голи по періодах</h2><span style="font-size: 14px; color: #6E6E73;">Синій — Pro Recco, помаранчевий — Spandau 04</span></div>
+<div style="height: 200px; display: flex; align-items: flex-end; gap: 28px; border-bottom: 1px solid #D2D2D7; padding: 0 8px;">
+<template data-sc="for" list="{{perBars}}" as="pb" hint-placeholder-count="4">
+<div style="flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 2px;">
+<div title="{{pb.ht}}" style="flex: 1; max-width: 40px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px;"><span style="font-size: 13px; font-weight: 600;">{{pb.h}}</span><span class="growUp" style="width: 100%; height: {{pb.hh}}; background: #2E6BD1; border-radius: 4px 4px 0 0;"></span></div>
+<div title="{{pb.at}}" style="flex: 1; max-width: 40px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px;"><span style="font-size: 13px; font-weight: 600;">{{pb.a}}</span><span class="growUp" style="width: 100%; height: {{pb.ah}}; background: #E07A2E; border-radius: 4px 4px 0 0;"></span></div>
+</div>
+</template>
+</div>
+<div style="display: flex; gap: 28px; padding: 0 8px;"><template data-sc="for" list="{{perBars}}" as="pb" hint-placeholder-count="4"><span style="flex: 1; text-align: center; font-size: 12px; color: #6E6E73;">{{pb.n}}</span></template></div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-direction: column; gap: 4px;"><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.015em;">Як забивали</h2><span style="font-size: 14px; color: #6E6E73;">Голи за типом</span></div>
+<template data-sc="for" list="{{typeRows}}" as="tr" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<span style="font-size: 14px; font-weight: 500;">{{tr.label}}</span>
+<div style="display: flex; align-items: center; gap: 10px;"><span class="grow" style="height: 14px; width: {{tr.hw}}; background: #2E6BD1; border-radius: 0 4px 4px 0;"></span><span style="font-size: 13px; color: #6E6E73; font-variant-numeric: tabular-nums;"><strong style="color: #1D1D1F;">{{tr.h}}</strong> Pro Recco</span></div>
+<div style="display: flex; align-items: center; gap: 10px;"><span class="grow" style="height: 14px; width: {{tr.aw}}; background: #E07A2E; border-radius: 0 4px 4px 0;"></span><span style="font-size: 13px; color: #6E6E73; font-variant-numeric: tabular-nums;"><strong style="color: #1D1D1F;">{{tr.a}}</strong> Spandau 04</span></div>
+</div>
+</template>
+</div>
+
+<div style="grid-column: 1 / -1; background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-direction: column; gap: 4px;"><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.015em;">Внесок гравців</h2><span style="font-size: 14px; color: #6E6E73;">Голи кожного, хто забивав, — сегменти за типом: з гри, у більшості, з пенальті</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); column-gap: 48px; row-gap: 10px;">
+<template data-sc="for" list="{{contrib}}" as="cb" hint-placeholder-count="8">
+<a href="#player" class="row" style="display: grid; grid-template-columns: 190px 1fr 28px; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 10px; color: #1D1D1F;">
+<span style="display: flex; align-items: center; gap: 8px; min-width: 0;"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{cb.tc}}; flex: none;"></span><span style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{cb.name}}</span></span>
+<span class="grow" title="{{cb.tip}}" style="display: flex; gap: 2px; height: 14px; width: {{cb.w}};"><span style="flex: {{cb.f}}; background: {{cb.c1}}; border-radius: 2px;"></span><span style="flex: {{cb.pp}}; background: {{cb.c2}}; border-radius: 2px;"></span><span style="flex: {{cb.pen}}; background: {{cb.c3}}; border-radius: 2px;"></span></span>
+<span style="font-size: 14px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums;">{{cb.g}}</span>
+</a>
+</template>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #6E6E73; border-top: 1px solid #E8E8ED; padding-top: 14px;">
+<span>Відтінок сегмента: темний — з гри, середній — у більшості, світлий — з пенальті</span>
+</div>
+</div>
+
+</div>
+</template>
+
+<template data-sc="if" value="{{tCompare}}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="display: flex; flex-direction: column; gap: 16px;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px;">
+<template data-sc="for" list="{{rings}}" as="rg" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;">
+<span style="font-size: 14px; color: #6E6E73;">{{rg.title}}</span>
+<div style="position: relative; width: 140px; height: 140px;">
+<svg role="img" aria-label="{{rg.aria}}" viewBox="0 0 140 140" width="140" height="140" style="transform: rotate(-90deg);">
+<circle cx="70" cy="70" r="58" fill="none" stroke="#EEEEF0" stroke-width="12"></circle>
+<circle cx="70" cy="70" r="58" fill="none" stroke="{{rg.c}}" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{rg.dash}}"></circle>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;"><span style="font-family: 'Inter Tight', sans-serif; font-size: 34px; font-weight: 500; letter-spacing: -0.03em;">{{rg.pct}}</span></div>
+</div>
+<span style="font-size: 15px; font-weight: 600;">{{rg.team}}</span>
+<span style="font-size: 13px; color: #6E6E73;">{{rg.sub}}</span>
+</div>
+</template>
+</div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 36px; display: flex; flex-direction: column; gap: 26px;">
+<div style="display: flex; justify-content: space-between; font-family: 'Inter Tight', sans-serif; font-size: 20px; font-weight: 600;"><span style="display: flex; align-items: center; gap: 10px;"><svg role="img" aria-label="Емблема Pro Recco" width="28" height="31.5" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="cr-PR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A78DB"></stop><stop offset="1" stop-color="#163E86"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#cr-PR)"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">PR</text></svg>Pro Recco</span><span style="display: flex; align-items: center; gap: 10px;">Spandau 04<svg role="img" aria-label="Емблема Spandau 04" width="28" height="31.5" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="cr-S04" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8893F"></stop><stop offset="1" stop-color="#A84E12"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#cr-S04)"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">S04</text></svg></span></div>
+<template data-sc="for" list="{{compare}}" as="c" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 1fr 180px 1fr; align-items: center; gap: 16px;">
+<div style="display: flex; justify-content: flex-end; align-items: center; gap: 10px;"><span style="font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums;">{{c.h}}</span><span class="growR" style="height: 10px; width: {{c.hw}}; background: #2E6BD1; border-radius: 4px 0 0 4px;"></span></div>
+<span style="text-align: center; font-size: 13px; color: #6E6E73;">{{c.label}}</span>
+<div style="display: flex; align-items: center; gap: 10px;"><span class="grow" style="height: 10px; width: {{c.aw}}; background: #E07A2E; border-radius: 0 4px 4px 0;"></span><span style="font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums;">{{c.a}}</span></div>
+</div>
+</template>
+</div>
+</div>
+</template>
+
+<template data-sc="if" value="{{tH2h}}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="display: flex; flex-direction: column; gap: 24px; max-width: 820px; margin: 0 auto;">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; text-align: center;">
+<div style="background: #FFFFFF; border-radius: 22px; padding: 28px;"><div style="font-family: 'Inter Tight', sans-serif; font-size: 56px; font-weight: 500; color: #0A2A5E; line-height: 1;">3</div><div style="font-size: 14px; color: #6E6E73; margin-top: 8px;">перемоги Pro Recco</div></div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 28px;"><div style="font-family: 'Inter Tight', sans-serif; font-size: 56px; font-weight: 500; line-height: 1;">1</div><div style="font-size: 14px; color: #6E6E73; margin-top: 8px;">нічия</div></div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 28px;"><div style="font-family: 'Inter Tight', sans-serif; font-size: 56px; font-weight: 500; line-height: 1;">1</div><div style="font-size: 14px; color: #6E6E73; margin-top: 8px;">перемога Spandau 04</div></div>
+</div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 12px 32px;">
+<template data-sc="for" list="{{h2h}}" as="m" hint-placeholder-count="5">
+<a href="#match" class="row" style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 8px; border-bottom: 1px solid #E8E8ED; color: #1D1D1F; border-radius: 10px;">
+<span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-weight: 500;">{{m.vs}}</span><span style="font-size: 13px; color: #6E6E73;">{{m.date}} · {{m.comp}}</span></span>
+<span style="font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums;">{{m.score}}</span>
+</a>
+</template>
+</div>
+</div>
+</template>
+
+<template data-sc="if" value="{{tOfficials}}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="background: #FFFFFF; border-radius: 22px; padding: 16px 40px; max-width: 820px; margin: 0 auto; font-size: 16px;">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 18px 0; border-bottom: 1px solid #E8E8ED;"><span style="color: #6E6E73;">Судді</span><a href="#">[ПІБ судді 1], [ПІБ судді 2]</a></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 18px 0; border-bottom: 1px solid #E8E8ED;"><span style="color: #6E6E73;">Секретар</span><span>[ПІБ]</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 18px 0; border-bottom: 1px solid #E8E8ED;"><span style="color: #6E6E73;">Хронометрист</span><span>[ПІБ]</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 18px 0;"><span style="color: #6E6E73;">Делегат</span><span>[ПІБ]</span></div>
+</div>
+</template>
+
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 0; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px;"><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 36px; font-weight: 600; letter-spacing: -0.03em;">Фото з матчу</h2><a href="#" style="font-size: 15px;">Уся галерея ›</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px;">
+<figure style="margin: 0; position: relative; overflow: hidden; background: #E8E8ED; aspect-ratio: 4 / 3; border-radius: 22px;"><img src="img/g215.jpg" alt="Команда святкує перемогу" style="width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block;"><figcaption style="position: absolute; right: 12px; bottom: 10px; font-size: 11px; color: #FFFFFF; background: rgba(0,0,0,0.5); padding: 3px 8px; border-radius: 6px;">Фото: Voltmetro · CC0, Wikimedia Commons</figcaption></figure>
+<figure style="margin: 0; position: relative; overflow: hidden; background: #E8E8ED; aspect-ratio: 4 / 3; border-radius: 22px;"><img src="img/g052.jpg" alt="Гравці біля розділювальної доріжки" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"><figcaption style="position: absolute; right: 12px; bottom: 10px; font-size: 11px; color: #FFFFFF; background: rgba(0,0,0,0.5); padding: 3px 8px; border-radius: 6px;">Фото: Voltmetro · CC0, Wikimedia Commons</figcaption></figure>
+<figure style="margin: 0; position: relative; overflow: hidden; background: #E8E8ED; aspect-ratio: 4 / 3; border-radius: 22px;"><img src="img/g106.jpg" alt="Гравець пливе в атаку" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"><figcaption style="position: absolute; right: 12px; bottom: 10px; font-size: 11px; color: #FFFFFF; background: rgba(0,0,0,0.5); padding: 3px 8px; border-radius: 6px;">Фото: Voltmetro · CC0, Wikimedia Commons</figcaption></figure>
+</div>
+<p style="margin: 0; font-size: 13px; color: #86868B;">Ілюстративні фото чемпіонатів світу 2015 і 2017 з вільними ліцензіями, не з цього матчу.</p>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 24px;">
+<h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 36px; font-weight: 600; letter-spacing: -0.03em;">Наступні матчі команд</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px;">
+<a href="#" class="lift" style="background: #F5F5F7; border-radius: 18px; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #1D1D1F;">
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 13px; color: #6E6E73;">9 тур · Сб, 10 січня, 15:00</span><span style="display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600;"><svg role="img" aria-label="Емблема Pro Recco" width="24" height="27.0" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="cr-PR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A78DB"></stop><stop offset="1" stop-color="#163E86"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#cr-PR)"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">PR</text></svg>Pro Recco — Ferencváros<svg role="img" aria-label="Емблема Ferencváros" width="24" height="27.0" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="cr-FTC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F9E57"></stop><stop offset="1" stop-color="#145C30"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#cr-FTC)"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">FTC</text></svg></span></span><span style="font-size: 14px; color: #0A2A5E;">Деталі ›</span>
+</a>
+<a href="#" class="lift" style="background: #F5F5F7; border-radius: 18px; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #1D1D1F;">
+<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 13px; color: #6E6E73;">9 тур · Сб, 10 січня, 17:00</span><span style="display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600;"><svg role="img" aria-label="Емблема Novi Beograd" width="24" height="27.0" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="cr-NB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E6B78"></stop><stop offset="1" stop-color="#26303A"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#cr-NB)"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">NB</text></svg>Novi Beograd — Spandau 04<svg role="img" aria-label="Емблема Spandau 04" width="24" height="27.0" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="cr-S04" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8893F"></stop><stop offset="1" stop-color="#A84E12"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#cr-S04)"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">S04</text></svg></span></span><span style="font-size: 14px; color: #0A2A5E;">Деталі ›</span>
+</a>
+</div>
+<p style="margin: 0; font-size: 13px; color: #86868B;">Імена гравців, тренера і клубів реальні; рахунки та статистика вигадані для макета.</p>
+</section>
+</div>
+</x-dc>
+</template>
+<template id="tpl-player">
+<div style="font-family: Inter, -apple-system, system-ui, sans-serif; color: #1D1D1F; background: #FFFFFF; -webkit-font-smoothing: antialiased;">
+
+<header style="position: sticky; top: 0; z-index: 5; padding: 12px 24px 0;">
+<div style="max-width: 1240px; margin: 0 auto; min-height: 56px; padding: 6px 8px 6px 14px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(242,243,247,0.78) 100%); backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px); border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 0 0 1px rgba(15,23,42,0.07), 0 10px 30px -12px rgba(15,23,42,0.18);">
+<a href="#home" style="display: flex; align-items: center; gap: 10px; color: #1D1D1F;">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><defs><linearGradient id="nv-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A549C"></stop><stop offset="1" stop-color="#0A2A5E"></stop></linearGradient></defs><rect width="30" height="30" rx="9" fill="url(#nv-mark)"></rect><path d="M7 18c2.7-2.3 5.3-2.3 8 0s5.3 2.3 8 0" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path><circle cx="15" cy="11" r="2.8" fill="#FFFFFF"></circle></svg>
+<span style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: -0.02em;">Водне поло Харківщини</span>
+</a>
+<nav aria-label="Головне меню" style="display: flex; flex-wrap: wrap; gap: 2px; font-size: 14px; font-weight: 500; letter-spacing: -0.005em;">
+<a href="#home" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Головна</a>
+<a href="#match" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Матчі</a>
+<a href="#tables" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Таблиці</a>
+<a href="#clubs" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Клуби</a>
+<a href="#player" aria-current="page" style="padding: 7px 12px; border-radius: 10px; color: #1D1D1F; font-weight: 600; background: rgba(15,23,42,0.06);">Гравці</a>
+<a href="#stats" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Статистика</a>
+<a href="#news" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Новини</a>
+<a href="#sitemap" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Федерація</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 4px;">
+<a href="#" class="nl" aria-label="Мова: українська. Перейти на англійську" style="padding: 7px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #6E6E73;">UK</a>
+<a href="#home" class="nl" aria-label="Пошук" style="width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #1D1D1F; cursor: pointer; background: transparent; border: 0;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5.5"></circle><path d="M11 11l4 4" stroke-linecap="round"></path></svg></a>
+<a href="#" style="margin-left: 4px; padding: 8px 16px; border-radius: 11px; font-size: 14px; font-weight: 500; color: #FFFFFF; background: #1D1D1F;">Увійти</a>
+</div>
+</div>
+</header>
+<div style="border-bottom: 1px solid #E8E8ED;">
+<nav aria-label="Хлібні крихти" style="max-width: 1200px; margin: 0 auto; padding: 0 32px; min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: #6E6E73;">
+<a href="#home">Головна</a><span>›</span><a href="#">Гравці</a><span>›</span><span>Франческо Ді Фульвіо</span>
+</nav>
+</div>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px;">
+<figure style="margin: 0; position: relative; overflow: hidden; background: #E8E8ED; flex: 0 1 440px; aspect-ratio: 4 / 5; border-radius: 28px;"><img src="img/b148.jpg" alt="Ілюстративне фото: гравець збірної Італії з м’ячем" style="width: 100%; height: 100%; object-fit: cover; object-position: 35% center; display: block;"><figcaption style="position: absolute; right: 12px; bottom: 10px; font-size: 11px; color: #FFFFFF; background: rgba(0,0,0,0.5); padding: 3px 8px; border-radius: 6px;">Фото: Voltmetro · CC0, Wikimedia Commons</figcaption></figure>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 28px;">
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8A6D3B;"><svg role="img" aria-label="Емблема Pro Recco" width="28" height="31.5" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="cr-PR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A78DB"></stop><stop offset="1" stop-color="#163E86"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#cr-PR)"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">PR</text></svg>Pro Recco · Італія</span>
+<h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 72px; font-weight: 600; line-height: 1.02; letter-spacing: -0.035em;">Франческо Ді Фульвіо</h1>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #D2D2D7;">
+<div style="padding: 16px 16px 16px 0; border-bottom: 1px solid #E8E8ED;"><dt style="font-size: 13px; color: #6E6E73;">Позиція</dt><dd style="margin: 4px 0 0; font-size: 17px; font-weight: 500;">Нападник</dd></div>
+<div style="padding: 16px 16px 16px 0; border-bottom: 1px solid #E8E8ED;"><dt style="font-size: 13px; color: #6E6E73;">Рік народження</dt><dd style="margin: 4px 0 0; font-size: 17px; font-weight: 500;">1993</dd></div>
+<div style="padding: 16px 16px 16px 0; border-bottom: 1px solid #E8E8ED;"><dt style="font-size: 13px; color: #6E6E73;">Громадянство</dt><dd style="margin: 4px 0 0; font-size: 17px; font-weight: 500;">Італія</dd></div>
+<div style="padding: 16px 16px 16px 0; border-bottom: 1px solid #E8E8ED;"><dt style="font-size: 13px; color: #6E6E73;">Категорії</dt><dd style="margin: 4px 0 0; font-size: 17px; font-weight: 500;">Серія A1, Ліга чемпіонів, збірна Італії</dd></div>
+</dl>
+</div>
+</section>
+
+<section id="stats" style="background: #F5F5F7;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px;">
+<h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 44px; font-weight: 600; letter-spacing: -0.03em;">Сезон 2026/27</h2>
+<div role="group" aria-label="Турнір" style="display: flex; background: #E8E8ED; border-radius: 980px; padding: 4px;">
+<template data-sc="for" list="{{tabs}}" as="tb" hint-placeholder-count="3">
+<button type="button" onClick="{{tb.pick}}" aria-pressed="{{tb.on}}" style="font: inherit; font-size: 13px; font-weight: 500; padding: 8px 16px; min-height: 36px; border: 0; border-radius: 980px; cursor: pointer; background: {{tb.bg}}; color: {{tb.fg}}; box-shadow: {{tb.sh}};">{{tb.label}}</button>
+</template>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 16px;">
+<template data-sc="for" list="{{tiles}}" as="k" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 8px;">
+<span style="font-size: 14px; color: #6E6E73;">{{k.label}}</span>
+<span style="font-family: 'Inter Tight', sans-serif; font-size: 52px; font-weight: 500; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;">{{k.v}}</span>
+<span style="font-size: 13px; color: {{k.dc}};">{{k.delta}}</span>
+</div>
+</template>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 16px;">
+
+<div style="background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h3 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.015em;">Як забиває</h3>
+<span style="font-size: 14px; color: #6E6E73;">Голи за типом, {{tabName}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px;">
+<div style="position: relative; width: 200px; height: 200px; flex: none;">
+<svg role="img" aria-label="{{donutAria}}" viewBox="0 0 200 200" width="200" height="200" style="transform: rotate(-90deg);">
+<circle cx="100" cy="100" r="76" fill="none" stroke="#F5F5F7" stroke-width="22"></circle>
+<template data-sc="for" list="{{donut}}" as="sg" hint-placeholder-count="3">
+<circle cx="100" cy="100" r="76" fill="none" stroke="{{sg.c}}" stroke-width="{{sg.sw}}" stroke-dasharray="{{sg.dash}}" stroke-dashoffset="{{sg.off}}" onMouseEnter="{{sg.enter}}" onMouseLeave="{{sg.leave}}" style="cursor: pointer; transition: stroke-width .2s ease;"></circle>
+</template>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none;">
+<span style="font-family: 'Inter Tight', sans-serif; font-size: 44px; font-weight: 500; letter-spacing: -0.03em; line-height: 1;">{{donutCenter}}</span>
+<span style="font-size: 13px; color: #6E6E73; margin-top: 4px;">{{donutCenterLabel}}</span>
+</div>
+</div>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px;">
+<template data-sc="for" list="{{donut}}" as="sg" hint-placeholder-count="3">
+<div onMouseEnter="{{sg.enter}}" onMouseLeave="{{sg.leave}}" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: {{sg.rowBg}};">
+<span style="width: 12px; height: 12px; border-radius: 4px; background: {{sg.c}}; flex: none;"></span>
+<span style="flex: 1; font-size: 15px;">{{sg.label}}</span>
+<span style="font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums;">{{sg.v}}</span>
+<span style="width: 44px; text-align: right; font-size: 13px; color: #6E6E73; font-variant-numeric: tabular-nums;">{{sg.pct}}</span>
+</div>
+</template>
+</div>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h3 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.015em;">Порівняно з лігою</h3>
+<span style="font-size: 14px; color: #6E6E73;">Перцентиль серед нападників Серії A1. Риска — медіана ліги.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 18px;">
+<template data-sc="for" list="{{pctl}}" as="pc" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px;"><span>{{pc.label}}</span><span style="color: #6E6E73; font-variant-numeric: tabular-nums;"><strong style="color: #1D1D1F; font-weight: 600;">{{pc.val}}</strong> · краще за {{pc.p}}%</span></div>
+<div style="position: relative; height: 10px; background: #E8E8ED; border-radius: 5px;">
+<div class="grow" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{pc.w}}; background: #2E6BD1; border-radius: 5px;"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 2px; background: #1D1D1F; border-radius: 1px;"></div>
+</div>
+</div>
+</template>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h3 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.015em;">Голи за сезонами</h3>
+<span style="font-size: 14px; color: #6E6E73;">Усі турніри · 2026/27 триває</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #6E6E73; align-items: center;">
+<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #2E6BD1;"></span>З гри</span>
+<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #E07A2E;"></span>У більшості</span>
+<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #0FA58A;"></span>З пенальті</span>
+</div>
+</div>
+<div role="status" style="min-height: 22px; font-size: 14px; color: #1D1D1F;">{{seasonReadout}}</div>
+<div style="position: relative; height: 240px; display: flex; align-items: flex-end; gap: 20px; padding: 0 4px; border-bottom: 1px solid #D2D2D7;">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 33.3%; border-top: 1px dashed #E8E8ED;"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 66.6%; border-top: 1px dashed #E8E8ED;"></div>
+<template data-sc="for" list="{{seasonBars}}" as="sb" hint-placeholder-count="5">
+<button type="button" onMouseEnter="{{sb.enter}}" onFocus="{{sb.enter}}" onMouseLeave="{{sb.leave}}" onBlur="{{sb.leave}}" aria-label="{{sb.aria}}" style="position: relative; flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; border: 0; background: transparent; padding: 0; cursor: pointer; font: inherit; opacity: {{sb.op}}; transition: opacity .2s ease;">
+<span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: #1D1D1F;">{{sb.total}}</span>
+<span class="growUp" style="width: 100%; max-width: 56px; height: {{sb.h}}; display: flex; flex-direction: column; gap: 2px; border-radius: 4px 4px 0 0; overflow: hidden;">
+<span style="flex: {{sb.pen}}; background: #0FA58A;"></span>
+<span style="flex: {{sb.pp}}; background: #E07A2E;"></span>
+<span style="flex: {{sb.f}}; background: #2E6BD1;"></span>
+</span>
+</button>
+</template>
+</div>
+<div style="display: flex; gap: 20px; padding: 0 4px;">
+<template data-sc="for" list="{{seasonBars}}" as="sb" hint-placeholder-count="5">
+<span style="flex: 1; text-align: center; font-size: 12px; color: #6E6E73;">{{sb.label}}</span>
+</template>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h3 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.015em;">Форма: останні 8 матчів</h3>
+<span style="font-size: 14px; color: #6E6E73;">Голи за матч · пунктир — середнє за сезон ({{avgTxt}})</span>
+</div>
+<div role="status" style="min-height: 22px; font-size: 14px; color: #1D1D1F;">{{formReadout}}</div>
+<div style="position: relative;">
+<svg role="img" aria-label="{{formAria}}" viewBox="0 0 600 230" style="width: 100%; height: auto; display: block; overflow: visible;">
+<template data-sc="for" list="{{gridY}}" as="gy" hint-placeholder-count="4">
+<line x1="36" x2="592" y1="{{gy.y}}" y2="{{gy.y}}" stroke="#EEEEF0" stroke-width="1"></line>
+<text x="24" y="{{gy.ty}}" text-anchor="end" font-size="11" fill="#86868B">{{gy.v}}</text>
+</template>
+<line x1="36" x2="592" y1="{{avgY}}" y2="{{avgY}}" stroke="#86868B" stroke-width="1.5" stroke-dasharray="5 5"></line>
+<path d="{{areaD}}" fill="#2E6BD1" fill-opacity="0.08"></path>
+<path d="{{lineD}}" fill="none" stroke="#2E6BD1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
+<line x1="{{hx}}" x2="{{hx}}" y1="12" y2="200" stroke="#1D1D1F" stroke-width="1" stroke-opacity="{{hOp}}"></line>
+<template data-sc="for" list="{{formPts}}" as="fp" hint-placeholder-count="8">
+<circle cx="{{fp.x}}" cy="{{fp.y}}" r="{{fp.r}}" fill="#2E6BD1" stroke="#FFFFFF" stroke-width="2"></circle>
+<text x="{{fp.x}}" y="222" text-anchor="middle" font-size="11" fill="#86868B">{{fp.d}}</text>
+</template>
+</svg>
+<div style="position: absolute; left: -0.6%; right: -5.3%; top: 0; bottom: 12%; display: flex;">
+<template data-sc="for" list="{{formPts}}" as="fp" hint-placeholder-count="8">
+<button type="button" onMouseEnter="{{fp.enter}}" onFocus="{{fp.enter}}" onMouseLeave="{{fp.leave}}" onBlur="{{fp.leave}}" aria-label="{{fp.aria}}" style="flex: 1; border: 0; background: transparent; cursor: crosshair; padding: 0;"></button>
+</template>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 64px;">
+<div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+<h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 32px; font-weight: 600; letter-spacing: -0.025em;">Статистика за сезонами</h2>
+<div style="overflow-x: auto;">
+<table style="width: 100%; min-width: 600px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums;">
+<thead><tr style="font-size: 12px; color: #6E6E73; text-align: right;">
+<th style="padding: 10px 6px; text-align: left; font-weight: 500;">Сезон</th><th style="padding: 10px 6px; text-align: left; font-weight: 500;">Категорія</th><th style="padding: 10px 6px; text-align: left; font-weight: 500;">Клуб</th><th style="padding: 10px 6px; font-weight: 500;">М</th><th style="padding: 10px 6px; font-weight: 500;">Голи</th><th style="padding: 10px 6px; font-weight: 500;">З гри</th><th style="padding: 10px 6px; font-weight: 500;">Більш.</th><th style="padding: 10px 6px; font-weight: 500;">Пен.</th><th style="padding: 10px 6px; font-weight: 500;">Вил.</th>
+</tr></thead>
+<tbody>
+<template data-sc="for" list="{{seasons}}" as="s" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #E8E8ED; text-align: right;">
+<td style="padding: 15px 6px; text-align: left; font-weight: 500;">{{s.season}}</td><td style="padding: 15px 6px; text-align: left;">{{s.cat}}</td><td style="padding: 15px 6px; text-align: left; color: #6E6E73;">{{s.club}}</td>
+<td style="padding: 15px 6px;">{{s.m}}</td><td style="padding: 15px 6px; font-weight: 600;">{{s.g}}</td><td style="padding: 15px 6px; color: #6E6E73;">{{s.f}}</td><td style="padding: 15px 6px; color: #6E6E73;">{{s.pp}}</td><td style="padding: 15px 6px; color: #6E6E73;">{{s.pen}}</td><td style="padding: 15px 6px; color: #6E6E73;">{{s.ex}}</td>
+</tr>
+</template>
+</tbody>
+</table>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 40px; margin-top: 24px; font-size: 15px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h3 style="margin: 0 0 8px; font-family: 'Inter Tight', sans-serif; font-size: 20px; font-weight: 600;">Клуби</h3>
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #E8E8ED;"><span style="display: flex; align-items: center; gap: 10px;"><svg role="img" aria-label="Емблема Pro Recco" width="24" height="27.0" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="cr-PR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A78DB"></stop><stop offset="1" stop-color="#163E86"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#cr-PR)"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">PR</text></svg>Pro Recco</span><span style="color: #6E6E73;">з 2017</span></div>
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #E8E8ED;"><span style="display: flex; align-items: center; gap: 10px;"><svg role="img" aria-label="Емблема AN Brescia" width="24" height="27.0" viewBox="0 0 48 54" style="flex: none; display: block;"><defs><linearGradient id="cr-BS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C8FB8"></stop><stop offset="1" stop-color="#0F4D6B"></stop></linearGradient></defs><path d="M24 1.5 L45 7.5 V25 C45 38 36 47.5 24 52 C12 47.5 3 38 3 25 V7.5 Z" fill="url(#cr-BS)"></path><path d="M24 5.2 L41.6 10.2 V25 C41.6 35.8 34 43.6 24 47.8 C14 43.6 6.4 35.8 6.4 25 V10.2 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2"></path><path d="M11 34 C15.5 31.2 19.5 31.2 24 34 S32.5 36.8 37 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"></path><text x="24" y="27" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="16" fill="#FFFFFF">BS</text></svg>AN Brescia</span><span style="color: #6E6E73;">до 2017</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h3 style="margin: 0 0 8px; font-family: 'Inter Tight', sans-serif; font-size: 20px; font-weight: 600;">Нагороди</h3>
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #E8E8ED;"><span>Чемпіон світу, збірна Італії</span><span style="color: #6E6E73;">2019</span></div>
+</div>
+</div>
+</div>
+<div style="flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+<h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 32px; font-weight: 600; letter-spacing: -0.025em;">Останні матчі</h2>
+<div style="display: flex; flex-direction: column;">
+<template data-sc="for" list="{{recent}}" as="r" hint-placeholder-count="4">
+<a href="#match" style="display: flex; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid #E8E8ED; color: #1D1D1F;">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 16px; font-weight: 500;">{{r.vs}} <span style="color: #6E6E73; font-weight: 400;">{{r.score}}</span></span><span style="font-size: 13px; color: #6E6E73;">{{r.date}} · {{r.cat}}</span></span>
+<span style="flex: none; text-align: right; display: flex; flex-direction: column; gap: 2px;"><span style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 500; color: #0A2A5E;">{{r.g}}</span><span style="font-size: 12px; color: #6E6E73;">{{r.ex}}</span></span>
+</a>
+</template>
+</div>
+<p style="margin: 0; font-size: 13px; color: #86868B;">Ім’я, клуби й нагорода реальні; статистика вигадана для макета.</p>
+</div>
+</section>
+</div>
+</x-dc>
+</template>
+<template id="tpl-sitemap">
+<div style="font-family: Inter, -apple-system, system-ui, sans-serif; color: #1D1D1F; background: #FFFFFF; -webkit-font-smoothing: antialiased;">
+<header style="position: sticky; top: 0; z-index: 5; padding: 12px 24px 0;">
+<div style="max-width: 1240px; margin: 0 auto; min-height: 56px; padding: 6px 8px 6px 14px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(242,243,247,0.78) 100%); backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px); border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 0 0 1px rgba(15,23,42,0.07), 0 10px 30px -12px rgba(15,23,42,0.18);">
+<a href="#home" style="display: flex; align-items: center; gap: 10px; color: #1D1D1F;">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><defs><linearGradient id="nv-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A549C"></stop><stop offset="1" stop-color="#0A2A5E"></stop></linearGradient></defs><rect width="30" height="30" rx="9" fill="url(#nv-mark)"></rect><path d="M7 18c2.7-2.3 5.3-2.3 8 0s5.3 2.3 8 0" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path><circle cx="15" cy="11" r="2.8" fill="#FFFFFF"></circle></svg>
+<span style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: -0.02em;">Водне поло Харківщини</span>
+</a>
+<nav aria-label="Головне меню" style="display: flex; flex-wrap: wrap; gap: 2px; font-size: 14px; font-weight: 500; letter-spacing: -0.005em;">
+<a href="#home" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Головна</a>
+<a href="#match" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Матчі</a>
+<a href="#tables" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Таблиці</a>
+<a href="#clubs" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Клуби</a>
+<a href="#player" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Гравці</a>
+<a href="#stats" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Статистика</a>
+<a href="#news" class="nl" style="padding: 7px 12px; border-radius: 10px; color: #6E6E73;">Новини</a>
+<a href="#sitemap" aria-current="page" style="padding: 7px 12px; border-radius: 10px; color: #1D1D1F; font-weight: 600; background: rgba(15,23,42,0.06);">Федерація</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 4px;">
+<a href="#" class="nl" aria-label="Мова: українська. Перейти на англійську" style="padding: 7px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #6E6E73;">UK</a>
+<a href="#home" class="nl" aria-label="Пошук" style="width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #1D1D1F; cursor: pointer; background: transparent; border: 0;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5.5"></circle><path d="M11 11l4 4" stroke-linecap="round"></path></svg></a>
+<a href="#" style="margin-left: 4px; padding: 8px 16px; border-radius: 11px; font-size: 14px; font-weight: 500; color: #FFFFFF; background: #1D1D1F;">Увійти</a>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 56px;">
+
+<header style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end;">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px;">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8A6D3B;">Федерація водного поло Харківської області</span>
+<h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 64px; font-weight: 600; line-height: 1.02; letter-spacing: -0.035em;">Карта сайту</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #6E6E73;">20 розділів у трьох блоках. Кожна адреса має дві мовні версії, /uk/ та /en/, з однаковими слагами. Категорія обирається один раз і діє для матчів, таблиць, статистики та новин.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; font-weight: 500;">
+<span style="color: #6E6E73;">Етапи:</span>
+<span style="padding: 4px 12px; border-radius: 980px; background: #0A2A5E; color: #FFFFFF;">MVP</span>
+<span style="padding: 4px 12px; border-radius: 980px; background: #E3EAF5; color: #0A2A5E;">Етап 2</span>
+<span style="padding: 4px 12px; border-radius: 980px; background: #F5F5F7; color: #6E6E73;">Етап 3</span>
+</div>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px;">
+<template data-sc="for" list="{{groups}}" as="g" hint-placeholder-count="3">
+<section style="background: #F5F5F7; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<span style="font-size: 13px; font-weight: 600; color: #8A6D3B;">Блок {{g.code}}</span>
+<h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.02em;">{{g.title}}</h2>
+<p style="margin: 0; font-size: 14px; color: #6E6E73;">{{g.sub}}</p>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column;">
+<template data-sc="for" list="{{g.items}}" as="it" hint-placeholder-count="6">
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #E0E0E5;">
+<span style="flex: none; width: 22px; font-size: 12px; color: #86868B; font-variant-numeric: tabular-nums;">{{it.n}}</span>
+<div style="flex: 1; min-width: 0;">
+<div style="font-weight: 500; font-size: 15px;">{{it.name}}</div>
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #6E6E73;">{{it.url}}</div>
+</div>
+<span style="flex: none; padding: 3px 10px; border-radius: 980px; font-size: 12px; font-weight: 500; background: {{it.bg}}; color: {{it.fg}};">{{it.phase}}</span>
+</li>
+</template>
+</ul>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6E6E73;">{{g.note}}</p>
+</section>
+</template>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px; border-top: 1px solid #D2D2D7; padding-top: 48px;">
+<section style="display: flex; flex-direction: column; gap: 20px;">
+<h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.02em;">Перемикач категорій</h2>
+<p style="margin: 0; font-size: 15px; color: #6E6E73;">Вікові групи орієнтовні.</p>
+<template data-sc="for" list="{{cats}}" as="c" hint-placeholder-count="5">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid #E8E8ED;">
+<span style="width: 96px; font-size: 14px; color: #6E6E73;">{{c.group}}</span>
+<template data-sc="for" list="{{c.items}}" as="chip" hint-placeholder-count="3">
+<span style="padding: 5px 12px; border-radius: 980px; background: #F5F5F7; font-size: 13px; font-weight: 500;">{{chip}}</span>
+</template>
+</div>
+</template>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px;">
+<h3 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 18px; font-weight: 600;">Ланцюжок даних</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6;">Сезон <span style="color: #86868B;">→</span> Змагання <span style="color: #86868B;">→</span> Категорія <span style="color: #86868B;">→</span> Дивізіон <span style="color: #86868B;">→</span> Етап <span style="color: #86868B;">→</span> <strong style="color: #0A2A5E; font-weight: 600;">Матч</strong></p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #6E6E73;">Гравець може грати в кількох категоріях: статистика рахується по кожній окремо і сумарно.</p>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px;">
+<h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.02em;">Сторінки сутностей</h2>
+<div style="display: flex; flex-direction: column;">
+<template data-sc="for" list="{{entities}}" as="e" hint-placeholder-count="8">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 0; border-top: 1px solid #E8E8ED;">
+<span style="font-size: 15px; font-weight: 500;">{{e.name}}</span>
+<span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; color: #6E6E73;">{{e.url}}</span>
+</div>
+</template>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #6E6E73;">Усі сторінки пов’язані: гол у протоколі матчу одразу потрапляє у профіль гравця, таблицю та рейтинг бомбардирів.</p>
+</section>
+</div>
+
+<section style="background: #F5F5F7; border-radius: 22px; padding: 40px; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.02em;">Протокол матчу</h2>
+<p style="margin: 0; font-size: 15px; color: #6E6E73;">Вноситься після гри. У MVP — адміністратор, з Етапу 2 — секретар у своєму кабінеті.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px;">
+<template data-sc="for" list="{{protocol}}" as="p" hint-placeholder-count="7">
+<div style="background: #FFFFFF; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px;">
+<div style="font-weight: 600; font-size: 15px;">{{p.t}}</div>
+<div style="font-size: 14px; line-height: 1.45; color: #6E6E73;">{{p.d}}</div>
+</div>
+</template>
+</div>
+<p style="margin: 0; font-size: 13px; color: #86868B;">Не вноситься: кидки, сейви, передачі, перехоплення, час подій. Можна додати пізніше без зміни бази.</p>
+</section>
+
+</div>
+</div>
+</x-dc>
+</template>
+<script type="text/plain" id="js-home">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cat: 'Вища ліга', round: 8, slide: 0, sort: 'pts', searchOpen: false, q: '', tag: 'Усі', now: Date.now() };
+  }
+  componentDidMount() {
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.onMq = () => this.syncMotion();
+    if (this.mq && this.mq.addEventListener) this.mq.addEventListener('change', this.onMq);
+    this.syncMotion();
+  }
+  componentWillUnmount() {
+    this.stop();
+    if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq);
+  }
+  stop() { clearInterval(this.tick); clearInterval(this.auto); this.tick = null; this.auto = null; }
+  syncMotion() {
+    this.stop();
+    if (this.mq && this.mq.matches) return;
+    this.tick = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    this.auto = setInterval(() => this.setState((s) => ({ slide: (s.slide + 1) % 3 })), 7000);
+  }
+  goSlide(i) { clearInterval(this.auto); this.auto = null; this.setState({ slide: (i + 3) % 3 }); }
+  renderVals() {
+    const s = this.state;
+
+    const CREST = { 'Pro Recco': ['PR', '#3A78DB', '#163E86'], 'Spandau 04': ['S04', '#E8893F', '#A84E12'], 'Ferencváros': ['FTC', '#2F9E57', '#145C30'], 'Novi Beograd': ['NB', '#5E6B78', '#26303A'], 'Olympiacos': ['OLY', '#DA4B4B', '#8E1D1D'], 'Barceloneta': ['CNAB', '#7B61E8', '#3B2A8C'], 'AN Brescia': ['BS', '#2C8FB8', '#0F4D6B'] };
+    const FALL = [['#3A78DB', '#163E86'], ['#2F9E57', '#145C30'], ['#7B61E8', '#3B2A8C'], ['#5E6B78', '#26303A'], ['#2C8FB8', '#0F4D6B'], ['#DA4B4B', '#8E1D1D']];
+    const crest = (name) => {
+      let c = CREST[name];
+      if (!c) { let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 997; const f = FALL[h % FALL.length]; const ini = name.replace(/[^A-Za-zА-ЯІЇЄҐа-яіїєґ0-9 ]/g, '').split(' ').filter(Boolean).map((w) => w[0]).join('').slice(0, 3).toUpperCase() || name.slice(0, 2).toUpperCase(); c = [ini, f[0], f[1]]; }
+      return { name, ini: c[0], c1: c[1], c2: c[2], gid: 'cr-' + c[0] + '-' + c[1].slice(1), fs: ({ 1: 20, 2: 16, 3: 13, 4: 11 })[c[0].length] || 11 };
+    };
+    const DATA = {
+      'Вища ліга': {
+        rows: [['Pro Recco', 7, 0, 1, 31, 'WWLWW'], ['Ferencváros', 6, 1, 1, 18, 'WWWWD'], ['Novi Beograd', 4, 1, 3, 5, 'LWDWW'], ['Olympiacos', 3, 1, 4, -2, 'WLLWD'], ['Spandau 04', 2, 0, 6, -19, 'LLWLL'], ['Barceloneta', 1, 0, 7, -33, 'LLLWL']],
+        leaders: [['Бомбардир', 27, 'Франческо Ді Фульвіо', 'Pro Recco', 'голів'], ['Голи в більшості', 9, 'Яннек Кіру', 'Spandau 04', 'голів'], ['Воротар', '6,8', 'Джанмарко Нікозія', 'Pro Recco', 'пропущених за матч']],
+        rounds: {
+          7: [['Novi Beograd', 8, 'Pro Recco', 10], ['Spandau 04', null, 'Ferencváros', null, 'Перенесено на 27 грудня'], ['Olympiacos', 10, 'Barceloneta', 7]],
+          8: [['Pro Recco', 12, 'Spandau 04', 9], ['Ferencváros', 8, 'Olympiacos', 8], ['Barceloneta', 7, 'Novi Beograd', 11]],
+          9: [['Pro Recco', null, 'Ferencváros', null, 'Сб, 10 січня · 15:00'], ['Novi Beograd', null, 'Spandau 04', null, 'Сб, 10 січня · 17:00'], ['Olympiacos', null, 'Barceloneta', null, 'Нд, 11 січня · 12:00']]
+        }
+      },
+      'Перша ліга': {
+        rows: [['Каскад', 6, 1, 1, 22, 'WWDWW'], ['Прибій', 5, 1, 2, 12, 'WLWWD'], ['Бриз', 4, 0, 4, 3, 'LWWLW'], ['Лагуна', 2, 1, 5, -11, 'LLDWL'], ['Шторм', 1, 1, 6, -26, 'LLLDL']],
+        leaders: [['Бомбардир', 21, 'Максим Демо', 'Каскад', 'голів'], ['Голи в більшості', 7, 'Андрій Нарис', 'Прибій', 'голів'], ['Воротар', '7,4', 'Влад Заслін', 'Каскад', 'пропущених за матч']]
+      },
+      'Жіноча ліга': {
+        rows: [['Хвиля', 5, 0, 1, 24, 'WWWLW'], ['Скіфи', 4, 0, 2, 9, 'WLWWW'], ['Лагуна', 2, 0, 4, -8, 'LWLLW'], ['Слобода', 1, 0, 5, -25, 'LLLWL']],
+        leaders: [['Бомбардирка', 19, 'Олена Зразкова', 'Хвиля', 'голів'], ['Голи в більшості', 6, 'Ірина Приклад', 'Скіфи', 'голів'], ['Воротарка', '5,9', 'Марія Рамка', 'Хвиля', 'пропущених за матч']]
+      },
+      'U20': {
+        rows: [['Хвиля U20', 6, 0, 1, 27, 'WWWLW'], ['Скіфи U20', 5, 0, 2, 14, 'WWLWW'], ['ДЮСШ-1', 3, 0, 4, -4, 'LWLWL'], ['ДЮСШ-3', 0, 0, 7, -37, 'LLLLL']],
+        leaders: [['Бомбардир', 18, 'Франческо Ді Фульвіо', 'Хвиля U20', 'голів'], ['Голи в більшості', 6, 'Денис Тест', 'Скіфи U20', 'голів'], ['Воротар', '6,1', 'Ярослав Блок', 'Хвиля U20', 'пропущених за матч']]
+      },
+      'U18': {
+        rows: [['ДЮСШ-1', 5, 1, 0, 30, 'WWDWW'], ['Хвиля U18', 4, 0, 2, 11, 'WLWWL'], ['Скіфи U18', 2, 1, 3, -6, 'LDWLW'], ['ДЮСШ-3', 0, 0, 6, -35, 'LLLLL']],
+        leaders: [['Бомбардир', 23, 'Джакомо Каннелла', 'ДЮСШ-1', 'голів'], ['Голи в більшості', 8, 'Петар Вуйошевич', 'Хвиля U18', 'голів'], ['Воротар', '5,2', 'Назар Стіна', 'ДЮСШ-1', 'пропущених за матч']]
+      }
+    };
+    const d = DATA[s.cat];
+    const F = { W: { t: 'Перемога', c: '#0A2A5E' }, D: { t: 'Нічия', c: '#A1A1A6' }, L: { t: 'Поразка', c: '#D2D2D7' } };
+    let rows = d.rows.map(([club, w, dr, l, gd, form]) => ({ club, w, d: dr, l, gd, p: w + dr + l, pts: w * 3 + dr, gdTxt: (gd > 0 ? '+' : gd < 0 ? '−' : '') + Math.abs(gd), form: form.split('').map((k) => F[k]), formLabel: 'Форма: ' + form.split('').map((k) => F[k].t).join(', ') }));
+    rows.sort((a, b) => (b[s.sort] - a[s.sort]) || (b.pts - a.pts) || (b.gd - a.gd));
+    const table = rows.map((r, i) => ({ ...r, pos: i + 1, cr: crest(r.club) }));
+    const heads = [['w', 'В'], ['d', 'Н'], ['l', 'П'], ['gd', 'РМ'], ['pts', 'Очки']].map(([k, label]) => {
+      const on = s.sort === k;
+      return { label, arrow: on ? ' ↓' : '', c: on ? '#1D1D1F' : '#6E6E73', w: on ? 600 : 500, aria: 'Сортувати за: ' + label, pick: () => this.setState({ sort: k }) };
+    });
+    const leaders = d.leaders.map(([cat, v, name, club, unit]) => ({ cat, v, name, club, unit, cr: crest(club) }));
+
+    const clubs = d.rows.map((r) => r[0]);
+    const genRound = (r) => {
+      const out = [];
+      const n = clubs.length;
+      for (let i = 0; i + 1 < n; i += 2) {
+        const a = clubs[(i + r) % n], b = clubs[(i + 1 + r * 2) % n];
+        if (a === b) continue;
+        out.push(r === 9 ? [a, null, b, null, 'Сб, 10 січня'] : [a, 6 + ((i * 7 + r * 3) % 7), b, 5 + ((i * 5 + r * 2) % 6)]);
+      }
+      return out;
+    };
+    const raw = (d.rounds && d.rounds[s.round]) || genRound(s.round);
+    const games = raw.map(([home, hs, away, aw, note]) => {
+      const done = hs !== null && hs !== undefined;
+      return { home, away, hcr: crest(home), acr: crest(away), hs: done ? hs : '', aw: done ? aw : '', status: done ? 'Завершено' : note, stColor: done ? '#6E6E73' : (note && note.indexOf('Перенесено') === 0 ? '#8A6D3B' : '#0A2A5E'), hw: done && hs > aw ? 600 : 400, aww: done && aw > hs ? 600 : 400 };
+    });
+    const roundTitle = s.round + ' тур' + (s.round === 9 ? ' · наступний' : '');
+
+    const cats = Object.keys(DATA).map((label) => {
+      const on = s.cat === label;
+      return { label, on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#1D1D1F' : '#6E6E73', sh: on ? '0 1px 3px rgba(0,0,0,0.08)' : 'none', pick: () => this.setState({ cat: label, sort: 'pts' }) };
+    });
+
+    const target = new Date(2027, 0, 10, 15, 0, 0).getTime();
+    let left = Math.max(0, Math.floor((target - s.now) / 1000));
+    const dd = Math.floor(left / 86400); left -= dd * 86400;
+    const hh = Math.floor(left / 3600); left -= hh * 3600;
+    const mm = Math.floor(left / 60); const ss = left - mm * 60;
+    const pad = (x) => String(x).padStart(2, '0');
+    const countdown = [{ v: dd, l: 'днів' }, { v: pad(hh), l: 'годин' }, { v: pad(mm), l: 'хвилин' }, { v: pad(ss), l: 'секунд' }];
+
+    const dots = [0, 1, 2].map((i) => ({ label: 'Слайд ' + (i + 1), cur: s.slide === i ? 'true' : 'false', w: s.slide === i ? '28px' : '8px', bg: s.slide === i ? '#1D1D1F' : '#D2D2D7', pick: () => this.goSlide(i) }));
+
+    const INDEX = [
+      { name: 'Франческо Ді Фульвіо', type: 'Гравець · Pro Recco', href: 'Player.dc.html' },
+      { name: 'Бен Геллок', type: 'Гравець · Pro Recco', href: 'Player.dc.html' },
+      { name: 'Pro Recco', type: 'Клуб', href: '#' },
+      { name: 'Ferencváros', type: 'Клуб', href: '#' },
+      { name: 'Pro Recco — Spandau 04, 12:9', type: 'Матч · 8 тур', href: 'Match.dc.html' },
+      { name: 'Регламент чемпіонату 2026/27', type: 'Документ', href: '#' },
+      { name: 'Рішення дисциплінарного комітету', type: 'Документ', href: '#' }
+    ];
+    const ql = s.q.trim().toLowerCase();
+    const hits = (ql ? INDEX.filter((x) => (x.name + ' ' + x.type).toLowerCase().indexOf(ql) !== -1) : INDEX.slice(0, 4));
+
+    const NEWS = [
+      { tag: 'Матчі', t: '[Анонс 9 туру Вищої ліги]', date: '[Дата]' },
+      { tag: 'Жіноча ліга', t: '[Підсумки туру жіночої ліги]', date: '[Дата]' },
+      { tag: 'Молодь', t: '[Склад збірної області U16]', date: '[Дата]' },
+      { tag: 'Федерація', t: '[Рішення дисциплінарного комітету]', date: '[Дата]' },
+      { tag: 'Матчі', t: '[Огляд 8 туру]', date: '[Дата]' },
+      { tag: 'Молодь', t: '[Турнір U14 у Харкові]', date: '[Дата]' }
+    ];
+    const tags = ['Усі', 'Матчі', 'Жіноча ліга', 'Молодь', 'Федерація'].map((label) => {
+      const on = s.tag === label;
+      return { label, on: on ? 'true' : 'false', bg: on ? '#1D1D1F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1D1D1F', bd: on ? '#1D1D1F' : '#D2D2D7', pick: () => this.setState({ tag: label }) };
+    });
+    const newsList = NEWS.filter((n) => s.tag === 'Усі' || n.tag === s.tag).slice(0, 4);
+
+    return {
+      cats, catTitle: s.cat, leaders, table, heads, games, roundTitle,
+      prevDis: s.round <= 7, nextDis: s.round >= 9, prevC: s.round <= 7 ? '#D2D2D7' : '#1D1D1F', nextC: s.round >= 9 ? '#D2D2D7' : '#1D1D1F',
+      prevRound: () => this.setState({ round: Math.max(7, s.round - 1) }),
+      nextRound: () => this.setState({ round: Math.min(9, s.round + 1) }),
+      countdown, dots, s0: s.slide === 0, s1: s.slide === 1, s2: s.slide === 2,
+      prevSlide: () => this.goSlide(s.slide - 1), nextSlide: () => this.goSlide(s.slide + 1),
+      searchOpen: s.searchOpen, searchOpenStr: s.searchOpen ? 'true' : 'false',
+      toggleSearch: () => this.setState({ searchOpen: !s.searchOpen }),
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }), hits, noHits: hits.length === 0,
+      tags, newsList
+    };
+  }
+}
+</script>
+<script type="text/plain" id="js-match">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'flow', team: 'both', sort: 'g', shareMsg: '', hover: null }; }
+  renderVals() {
+
+    const CREST = { 'Pro Recco': ['PR', '#3A78DB', '#163E86'], 'Spandau 04': ['S04', '#E8893F', '#A84E12'], 'Ferencváros': ['FTC', '#2F9E57', '#145C30'], 'Novi Beograd': ['NB', '#5E6B78', '#26303A'], 'Olympiacos': ['OLY', '#DA4B4B', '#8E1D1D'], 'Barceloneta': ['CNAB', '#7B61E8', '#3B2A8C'], 'AN Brescia': ['BS', '#2C8FB8', '#0F4D6B'] };
+    const FALL = [['#3A78DB', '#163E86'], ['#2F9E57', '#145C30'], ['#7B61E8', '#3B2A8C'], ['#5E6B78', '#26303A'], ['#2C8FB8', '#0F4D6B'], ['#DA4B4B', '#8E1D1D']];
+    const crest = (name) => {
+      let c = CREST[name];
+      if (!c) { let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 997; const f = FALL[h % FALL.length]; const ini = name.replace(/[^A-Za-zА-ЯІЇЄҐа-яіїєґ0-9 ]/g, '').split(' ').filter(Boolean).map((w) => w[0]).join('').slice(0, 3).toUpperCase() || name.slice(0, 2).toUpperCase(); c = [ini, f[0], f[1]]; }
+      return { name, ini: c[0], c1: c[1], c2: c[2], gid: 'cr-' + c[0] + '-' + c[1].slice(1), fs: ({ 1: 20, 2: 16, 3: 13, 4: 11 })[c[0].length] || 11 };
+    };
+    const s = this.state;
+    const seg = (on) => ({ bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#1D1D1F' : '#6E6E73', sh: on ? '0 1px 3px rgba(0,0,0,0.08)' : 'none' });
+    const tabs = [['protocol', 'Протокол'], ['flow', 'Хід матчу'], ['compare', 'Порівняння'], ['h2h', 'Особисті зустрічі'], ['officials', 'Офіційні особи']].map(([id, label]) => ({ label, on: s.tab === id ? 'true' : 'false', ...seg(s.tab === id), pick: () => this.setState({ tab: id }) }));
+    const teamTabs = [['both', 'Обидві'], ['h', 'Pro Recco'], ['a', 'Spandau 04']].map(([id, label]) => ({ label, on: s.team === id ? 'true' : 'false', ...seg(s.team === id), pick: () => this.setState({ team: id }) }));
+
+    const pl = (no, name, f, pp, pen, ex) => ({ no, name, f, pp, pen, ex, g: f + pp + pen });
+    const sorter = (a, b) => s.sort === 'no' ? a.no - b.no : (b[s.sort] - a[s.sort]) || (a.no - b.no);
+    const H = { id: 'h', name: 'Pro Recco', score: 12, gk: 'Джанмарко Нікозія', ga: 9, coach: 'Сандро Сукно', players: [
+      pl(3, 'Франческо Ді Фульвіо', 2, 1, 1, 1), pl(7, 'Джакомо Каннелла', 2, 1, 0, 0), pl(5, 'Бен Геллок', 1, 1, 0, 2),
+      pl(9, 'Ніколас Прешутті', 1, 0, 0, 1), pl(11, 'Андреа Фонделлі', 0, 1, 0, 0), pl(4, 'Франческо Кондемі', 1, 0, 0, 1), pl(8, 'Петар Вуйошевич', 0, 0, 0, 1)] };
+    const A = { id: 'a', name: 'Spandau 04', score: 9, gk: '[Воротар Spandau]', ga: 12, coach: '[ПІБ]', players: [
+      pl(10, 'Яннек Кіру', 1, 1, 1, 2), pl(6, 'Нікола Койїч', 2, 0, 0, 1), pl(2, 'Крістіян Чуліна', 1, 1, 0, 1),
+      pl(12, '[Гравець Spandau 4]', 0, 1, 0, 1), pl(5, '[Гравець Spandau 5]', 1, 0, 0, 2), pl(8, '[Гравець Spandau 6]', 0, 0, 0, 1)] };
+    const sc = (k) => s.sort === k ? '#1D1D1F' : '#6E6E73';
+    const sa = (k) => s.sort === k ? (k === 'no' ? ' ↑' : ' ↓') : '';
+    const shownTeams = [H, A].filter((t) => s.team === 'both' || s.team === t.id).map((t) => ({ ...t, cr: crest(t.name), players: t.players.slice().sort(sorter), sortNo: () => this.setState({ sort: 'no' }), sortG: () => this.setState({ sort: 'g' }), sortEx: () => this.setState({ sort: 'ex' }), cNo: sc('no'), cG: sc('g'), cEx: sc('ex'), aNo: sa('no'), aG: sa('g'), aEx: sa('ex') }));
+
+    const per = [[3, 2], [4, 2], [2, 3], [3, 2]];
+    let rh = 0, ra = 0;
+    const flow = per.map(([h, a], i) => { rh += h; ra += a; return { n: (i + 1) + ' період', h, a, hw: (h * 25) + '%', aw: (a * 25) + '%', run: rh + ':' + ra }; });
+    const sum = (t, k) => t.players.reduce((x, p) => x + p[k], 0);
+    const types = [H, A].map((t) => ({ name: t.name, f: sum(t, 'f'), pp: sum(t, 'pp'), pen: sum(t, 'pen'), total: sum(t, 'g') }));
+
+
+    const BL = '#2E6BD1', OR = '#E07A2E';
+    const leave = () => this.setState({ hover: null });
+    const X0 = 40, X1 = 880, Y0 = 230, YT = 20, MAX = 12;
+    const rx = (i) => X0 + i * (X1 - X0) / 4;
+    const ry = (v) => Y0 - v / MAX * (Y0 - YT);
+    const cum = [[0, 0]]; per.forEach(([h, a]) => { const l = cum[cum.length - 1]; cum.push([l[0] + h, l[1] + a]); });
+    const runLabels = ['Старт', '1 період', '2 період', '3 період', '4 період'];
+    const runPts = cum.map(([h, a], i) => ({ x: rx(i), yh: ry(h), ya: ry(a), label: runLabels[i], aria: runLabels[i] + ': ' + h + ':' + a, enter: () => this.setState({ hover: i }), leave }));
+    const pathOf = (k) => runPts.map((p, i) => (i ? 'L' : 'M') + p.x + ' ' + p[k].toFixed(1)).join(' ');
+    const hvr = typeof s.hover === 'number' ? s.hover : null;
+    const runReadout = hvr === null ? 'Наведіть на графік, щоб побачити рахунок' : (hvr === 0 ? 'Старт матчу — 0:0' : 'Після ' + hvr + '-го періоду: Pro Recco ' + cum[hvr][0] + ' — ' + cum[hvr][1] + ' Spandau 04 (у періоді ' + per[hvr - 1][0] + ':' + per[hvr - 1][1] + ')');
+    const perBars = per.map(([h, a], i) => ({ n: (i + 1) + ' період', h, a, hh: (h / 4 * 80) + '%', ah: (a / 4 * 80) + '%', ht: 'Pro Recco: ' + h, at: 'Spandau 04: ' + a }));
+    const tH = types[0], tA = types[1];
+    const typeRows = [['З гри', 'f'], ['У більшості', 'pp'], ['З пенальті', 'pen']].map(([label, k]) => ({ label, h: tH[k], a: tA[k], hw: (tH[k] / 8 * 85) + '%', aw: (tA[k] / 8 * 85) + '%' }));
+    const shades = { h: ['#1F4F9E', BL, '#8DB3EC'], a: ['#B85A17', OR, '#F2B98C'] };
+    const contrib = [].concat(H.players.map((p) => ({ ...p, team: 'h' })), A.players.map((p) => ({ ...p, team: 'a' })))
+      .filter((p) => p.g > 0).sort((x, y) => y.g - x.g || (x.team < y.team ? -1 : 1))
+      .map((p) => ({ name: p.name, g: p.g, f: p.f, pp: p.pp, pen: p.pen, w: (p.g / 4 * 100) + '%', tc: p.team === 'h' ? BL : OR, c1: shades[p.team][0], c2: shades[p.team][1], c3: shades[p.team][2], tip: p.name + ': з гри ' + p.f + ', у більшості ' + p.pp + ', з пенальті ' + p.pen }));
+    const RC = 2 * Math.PI * 58;
+    const ring = (title, team, num, den, c) => ({ title, team, c, pct: Math.round(num / den * 100) + '%', sub: num + ' з ' + den, dash: (num / den * RC) + ' ' + RC, aria: title + ', ' + team + ': ' + num + ' з ' + den });
+    const rings = [ring('Реалізація більшості', 'Pro Recco', 4, 8, BL), ring('Реалізація більшості', 'Spandau 04', 3, 6, OR), ring('Реалізація пенальті', 'Pro Recco', 1, 1, BL), ring('Реалізація пенальті', 'Spandau 04', 1, 2, OR)];
+    const bar = (label, h, a, hf, af) => ({ label, h, a, hf, af, hw: (hf / Math.max(hf, af) * 90) + '%', aw: (af / Math.max(hf, af) * 90) + '%' });
+    const compare = [
+      bar('Голи', 12, 9, 12, 9),
+      bar('Голи з гри', 7, 5, 7, 5),
+      bar('Більшість: голи / спроби', '4/8', '3/6', 4, 3),
+      bar('Пенальті: забито / усього', '1/1', '1/2', 1, 1),
+      bar('Вилучення', 6, 8, 6, 8)
+    ];
+    const h2h = [
+      { vs: 'Pro Recco — Spandau 04', score: '12:9', date: '20 грудня 2026', comp: 'Вища ліга, 8 тур' },
+      { vs: 'Spandau 04 — Pro Recco', score: '10:10', date: '15 березня 2026', comp: 'Вища ліга' },
+      { vs: 'Pro Recco — Spandau 04', score: '11:6', date: '9 листопада 2025', comp: 'Вища ліга' },
+      { vs: 'Spandau 04 — Pro Recco', score: '9:8', date: '12 квітня 2025', comp: 'Кубок області, ½ фіналу' },
+      { vs: 'Pro Recco — Spandau 04', score: '13:7', date: '1 березня 2025', comp: 'Вища ліга' }
+    ];
+    const share = () => {
+      const done = (msg) => this.setState({ shareMsg: msg });
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href).then(() => done('Посилання скопійовано'), () => done('Скопіюйте адресу з рядка браузера'));
+        } else { done('Скопіюйте адресу з рядка браузера'); }
+      } catch (e) { done('Скопіюйте адресу з рядка браузера'); }
+    };
+    return {
+      tabs, teamTabs, shownTeams, flow, types, compare, h2h, share, shareMsg: s.shareMsg,
+      runPts, runH: pathOf('yh'), runA: pathOf('ya'), runGrid: [0, 4, 8, 12].map((v) => ({ v, y: ry(v), ty: ry(v) + 4 })), runHx: hvr === null ? -10 : rx(hvr), runHop: hvr === null ? 0 : 0.25, runReadout, runAria: 'Хід рахунку: ' + cum.map((c) => c[0] + ':' + c[1]).join(', '), runEndH: ry(12) + 5, runEndA: ry(9) + 5, perBars, typeRows, contrib, rings,
+      tProtocol: s.tab === 'protocol', tFlow: s.tab === 'flow', tCompare: s.tab === 'compare', tH2h: s.tab === 'h2h', tOfficials: s.tab === 'officials',
+      sortNo: () => this.setState({ sort: 'no' }), sortG: () => this.setState({ sort: 'g' }), sortEx: () => this.setState({ sort: 'ex' }),
+      cNo: sc('no'), cG: sc('g'), cEx: sc('ex'), aNo: sa('no'), aG: sa('g'), aEx: sa('ex')
+    };
+  }
+}
+</script>
+<script type="text/plain" id="js-player">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'all', hover: null }; }
+  renderVals() {
+    const s = this.state;
+    const B = '#2E6BD1', O = '#E07A2E', A = '#0FA58A';
+    const data = { all: { m: 13, f: 28, pp: 12, pen: 5, ex: 15, prevGpm: 2.9 }, top: { m: 8, f: 17, pp: 7, pen: 3, ex: 9, prevGpm: 2.2 }, u20: { m: 5, f: 11, pp: 5, pen: 2, ex: 6, prevGpm: 3.8 } };
+    const names = { all: 'усі турніри', top: 'Серія A1', u20: 'Ліга чемпіонів' };
+    const d = data[s.tab];
+    const g = d.f + d.pp + d.pen;
+    const gpm = g / d.m;
+    const fmt = (x) => x.toFixed(1).replace('.', ',');
+    const diff = gpm - d.prevGpm;
+    const tiles = [
+      { label: 'Голи', v: g, delta: d.m + ' матчів', dc: '#6E6E73' },
+      { label: 'Голів за матч', v: fmt(gpm), delta: (diff >= 0 ? '▲ ' : '▼ ') + fmt(Math.abs(diff)) + ' до минулого сезону', dc: diff >= 0 ? '#1B7F4A' : '#B3261E' },
+      { label: 'Реалізація пенальті', v: Math.round(d.pen / (d.pen + 1) * 100) + '%', delta: d.pen + ' з ' + (d.pen + 1), dc: '#6E6E73' },
+      { label: 'Вилучення', v: d.ex, delta: fmt(d.ex / d.m) + ' за матч', dc: '#6E6E73' }
+    ];
+    const tabs = [['all', 'Усі турніри'], ['top', 'Серія A1'], ['u20', 'Ліга чемпіонів']].map(([id, label]) => {
+      const on = s.tab === id;
+      return { label, on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#1D1D1F' : '#6E6E73', sh: on ? '0 1px 3px rgba(0,0,0,0.08)' : 'none', pick: () => this.setState({ tab: id, hover: null }) };
+    });
+    const clearHover = () => this.setState({ hover: null });
+    const hv = s.hover || {};
+
+    // donut
+    const C = 2 * Math.PI * 76;
+    let acc = 0;
+    const parts = [['З гри', d.f, B], ['У більшості', d.pp, O], ['З пенальті', d.pen, A]];
+    const donut = parts.map(([label, v, c], i) => {
+      const len = v / g * C;
+      const on = hv.type === 'donut' && hv.i === i;
+      const seg = { label, v, c, pct: Math.round(v / g * 100) + '%', dash: Math.max(len - 3, 0) + ' ' + C, off: -acc, sw: on ? 28 : 22, rowBg: on ? '#F5F5F7' : 'transparent', enter: () => this.setState({ hover: { type: 'donut', i } }), leave: clearHover };
+      acc += len;
+      return seg;
+    });
+    const dh = hv.type === 'donut' ? donut[hv.i] : null;
+
+    // percentiles
+    const pctl = [
+      { label: 'Голів за матч', val: fmt(gpm), p: 96 },
+      { label: 'Голи в більшості', val: d.pp, p: 91 },
+      { label: 'Реалізація пенальті', val: Math.round(d.pen / (d.pen + 1) * 100) + '%', p: 78 },
+      { label: 'Вилучень за матч (менше — краще)', val: fmt(d.ex / d.m), p: 64 }
+    ].map((x) => ({ ...x, w: x.p + '%' }));
+
+    // seasons
+    const SEAS = [['2022/23', 20, 9, 3], ['2023/24', 24, 10, 4], ['2024/25', 25, 12, 4], ['2025/26', 45, 17, 7], ['2026/27', 28, 12, 5]];
+    const maxT = 75;
+    const seasonBars = SEAS.map(([label, f, pp, pen], i) => {
+      const total = f + pp + pen;
+      return { label, f, pp, pen, total, h: (total / maxT * 88) + '%', op: hv.type === 'season' && hv.i !== i ? 0.45 : 1, aria: label + ': ' + total + ' голів — з гри ' + f + ', у більшості ' + pp + ', з пенальті ' + pen, enter: () => this.setState({ hover: { type: 'season', i } }), leave: clearHover };
+    });
+    const sh = hv.type === 'season' ? seasonBars[hv.i] : null;
+
+    // form line
+    const FORM = [['18.10', 'Brescia', 3], ['25.10', 'Ortigia', 1], ['8.11', 'Olympiacos', 2], ['15.11', 'Savona', 3], ['30.11', 'Ferencváros', 2], ['7.12', 'Brescia', 5], ['14.12', 'Novi Beograd', 3], ['20.12', 'Spandau 04', 4]];
+    const X0 = 36, X1 = 592, Y0 = 200, YT = 20, MAXG = 6;
+    const xs = (i) => X0 + i * (X1 - X0) / (FORM.length - 1);
+    const ys = (v) => Y0 - v / MAXG * (Y0 - YT);
+    const formPts = FORM.map(([dt, opp, goals], i) => ({ x: xs(i), y: ys(goals), d: dt, r: hv.type === 'form' && hv.i === i ? 7 : 5, aria: dt + ', проти ' + opp + ': ' + goals + ' голів', enter: () => this.setState({ hover: { type: 'form', i } }), leave: clearHover }));
+    const lineD = formPts.map((p, i) => (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' ');
+    const areaD = lineD + ' L' + X1 + ' ' + Y0 + ' L' + X0 + ' ' + Y0 + ' Z';
+    const gridY = [0, 2, 4, 6].map((v) => ({ v, y: ys(v), ty: ys(v) + 4 }));
+    const seasonAvg = 45 / 13;
+    const fh = hv.type === 'form' ? FORM[hv.i] : null;
+
+    return {
+      tabs, tiles, tabName: names[s.tab], clearHover,
+      donut, donutCenter: dh ? dh.v : g, donutCenterLabel: dh ? dh.label.toLowerCase() : 'голів',
+      donutAria: 'Голи за типом: ' + parts.map((p) => p[0] + ' ' + p[1]).join(', '),
+      pctl,
+      seasonBars, seasonReadout: sh ? sh.label + ': ' + sh.total + ' голів — з гри ' + sh.f + ', у більшості ' + sh.pp + ', з пенальті ' + sh.pen : 'Наведіть на стовпчик, щоб побачити розбивку',
+      formPts, lineD, areaD, gridY, avgY: ys(seasonAvg), avgTxt: fmt(seasonAvg),
+      hx: fh ? xs(hv.i) : -10, hOp: fh ? 0.25 : 0,
+      formReadout: fh ? fh[0] + ' · проти ' + fh[1] + ': ' + fh[2] + (fh[2] === 1 ? ' гол' : (fh[2] < 5 ? ' голи' : ' голів')) : 'Наведіть на графік, щоб побачити матч',
+      formAria: 'Голи в останніх 8 матчах: ' + FORM.map((f) => f[2]).join(', '),
+      seasons: [
+        { season: '2026/27', cat: 'Серія A1', club: 'Pro Recco', m: 8, f: 17, pp: 7, pen: 3, ex: 9, g: 27 },
+        { season: '2026/27', cat: 'Ліга чемпіонів', club: 'Pro Recco', m: 5, f: 11, pp: 5, pen: 2, ex: 6, g: 18 },
+        { season: '2025/26', cat: 'Серія A1', club: 'Pro Recco', m: 14, f: 19, pp: 9, pen: 3, ex: 15, g: 31 },
+        { season: '2025/26', cat: 'Ліга чемпіонів', club: 'Pro Recco', m: 10, f: 26, pp: 8, pen: 4, ex: 11, g: 38 }
+      ],
+      recent: [
+        { vs: 'Pro Recco — Spandau 04', score: '12:9', date: '20 грудня', cat: 'Ліга чемпіонів', g: 4, ex: '1 вилучення' },
+        { vs: 'Novi Beograd — Pro Recco', score: '8:10', date: '14 грудня', cat: 'Ліга чемпіонів', g: 3, ex: '2 вилучення' },
+        { vs: 'Pro Recco — AN Brescia', score: '14:11', date: '7 грудня', cat: 'Серія A1', g: 5, ex: '1 вилучення' },
+        { vs: 'Pro Recco — Ferencváros', score: '11:7', date: '30 листопада', cat: 'Ліга чемпіонів', g: 2, ex: 'без вилучень' }
+      ]
+    };
+  }
+}
+</script>
+<script type="text/plain" id="js-sitemap">
+class Component extends DCLogic {
+  renderVals() {
+    const ph = {
+      'MVP': { bg: '#0A2A5E', fg: '#FFFFFF' },
+      'Етап 2': { bg: '#E3EAF5', fg: '#0A2A5E' },
+      'Етап 3': { bg: '#F5F5F7', fg: '#6E6E73' }
+    };
+    const mk = (n, name, url, phase) => ({ n, name, url, phase, bg: ph[phase].bg, fg: ph[phase].fg });
+    const groups = [
+      { code: 'A', title: 'Публічна частина', sub: 'для вболівальників', note: 'Головне — матчі та дані: новини, медіа і профілі відштовхуються від них.', items: [
+        mk(1, 'Головна', '/uk/', 'MVP'),
+        mk(2, 'Матчі', '/uk/matches', 'MVP'),
+        mk(3, 'Турнірні таблиці', '/uk/standings', 'MVP'),
+        mk(4, 'Клуби', '/uk/clubs', 'MVP'),
+        mk(5, 'Гравці', '/uk/players', 'MVP'),
+        mk(6, 'Статистика', '/uk/stats', 'Етап 2'),
+        mk(7, 'Новини', '/uk/news', 'MVP'),
+        mk(8, 'Медіа', '/uk/media', 'Етап 3'),
+        mk(9, 'Молодь і розвиток', '/uk/youth', 'Етап 3'),
+        mk(10, 'Басейни', '/uk/pools', 'Етап 2')
+      ]},
+      { code: 'B', title: 'Офіційна частина', sub: 'Федерація', note: 'Регламенти та рішення окремо від новин і медіа.', items: [
+        mk(11, 'Про Федерацію', '/uk/federation', 'MVP'),
+        mk(12, 'Документи', '/uk/documents', 'MVP'),
+        mk(13, 'Дисципліна', '/uk/discipline', 'Етап 2'),
+        mk(14, 'Суддівство', '/uk/referees', 'Етап 2'),
+        mk(15, 'Збірні області', '/uk/regional-teams', 'Етап 3'),
+        mk(16, 'Партнери', '/uk/partners', 'Етап 2'),
+        mk(17, 'Зала слави', '/uk/hall-of-fame', 'Етап 3')
+      ]},
+      { code: 'C', title: 'Закриті кабінети', sub: 'робочий інструмент', note: 'Без мовного префікса, доступ за ролями: клуб, секретар, суддя, адміністратор.', items: [
+        mk(18, 'Кабінет клубу', '/cabinet/club', 'Етап 3'),
+        mk(19, 'Введення протоколу', '/cabinet/protocol', 'Етап 2'),
+        mk(20, 'Адмінка Федерації', '/admin', 'MVP')
+      ]}
+    ];
+    const cats = [
+      { group: 'Чоловіки', items: ['Вища ліга', 'Перша ліга'] },
+      { group: 'Жінки', items: ['Жіноча ліга'] },
+      { group: 'Юнаки', items: ['U12', 'U14', 'U16', 'U18', 'U20'] },
+      { group: 'Дівчата', items: ['U14', 'U16', 'U18'] },
+      { group: 'Ветерани', items: ['35+'] }
+    ];
+    const entities = [
+      { name: 'Матч', url: '/uk/matches/{id}' },
+      { name: 'Таблиця', url: '/uk/standings/{сезон}/{категорія}' },
+      { name: 'Клуб', url: '/uk/clubs/{slug}' },
+      { name: 'Гравець', url: '/uk/players/{id}-{slug}' },
+      { name: 'Суддя', url: '/uk/referees/{id}-{slug}' },
+      { name: 'Басейн', url: '/uk/pools/{slug}' },
+      { name: 'Сезон (архів)', url: '/uk/seasons/{2026-27}' },
+      { name: 'Новина', url: '/uk/news/{slug}' }
+    ];
+    const protocol = [
+      { t: 'Рахунок', d: 'Підсумковий, по періодах, серія пенальті.' },
+      { t: 'Склади', d: 'Заявка до 13 гравців, номери, капітан.' },
+      { t: 'Голи', d: 'По гравцю і типу: з гри, у більшості, з пенальті.' },
+      { t: 'Вилучення', d: 'По гравцю: 20 секунд, із заміною, третій фол.' },
+      { t: 'Пенальті', d: 'Хто заробив, хто бив, забито чи ні.' },
+      { t: 'Воротарі', d: 'Хто стояв, скільки пропустив.' },
+      { t: 'Офіційні особи', d: 'Судді, секретар, делегат.' }
+    ];
+    return { groups, cats, entities, protocol };
+  }
+}
+</script>
+</body>
+</html>
