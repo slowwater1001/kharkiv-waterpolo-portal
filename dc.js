@@ -72,14 +72,16 @@
     for (let i = 0; i < b.length; i++) { if (i < a.length) morph(a[i], b[i]); else cur.appendChild(b[i]); }
     for (let i = b.length; i < a.length; i++) a[i].remove();
   }
-  const ROUTES = { home: ['home'], match: ['match'], player: ['player'], sitemap: ['sitemap'], results: ['home', 'results'], tables: ['home', 'tables'], clubs: ['home', 'tables'], news: ['home', 'news'], stats: ['player', 'stats'] };
+  // Адрес: #home, #tables … или #match-<id>, #player-<id>, #club-<id>. Третье поле — параметр страницы.
+  const ROUTES = { home: ['home'], match: ['match'], player: ['player'], clubs: ['clubs'], players: ['players'], sitemap: ['sitemap'], stats: ['players', null, 'stats'], search: ['home', null, 'search'], results: ['home', 'results'], tables: ['home', 'tables'], news: ['home', 'news'] };
   let current = null, currentPage = null;
-  function mount(page) {
+  function mount(page, param) {
     if (current && current.componentWillUnmount) current.componentWillUnmount();
     const tpl = document.getElementById('tpl-' + page);
-    const src = document.getElementById('js-' + page).textContent;
-    const Component = new Function('DCLogic', src + '\nreturn Component;')(DCLogic);
-    const comp = new Component({});
+    const own = window.PAGES && window.PAGES[page];
+    const Component = own || new Function('DCLogic', document.getElementById('js-' + page).textContent + '\nreturn Component;')(DCLogic);
+    const comp = new Component({ param });
+    document.title = (comp.title ? comp.title + ' — ' : '') + 'Водне поло Харківщини';
     const root = document.getElementById('dc-root');
     root.textContent = '';
     comp.__render = () => {
@@ -89,16 +91,17 @@
       tpl.content.childNodes.forEach((c) => build(c, vals, { push: (n) => frag.appendChild(n) }));
       if (!root.firstChild) { while (frag.firstChild) root.appendChild(frag.firstChild); } else morphKids(root, frag);
     };
-    current = comp; currentPage = page;
+    current = comp; currentPage = page + '|' + (param || '');
     comp.__render();
     if (comp.componentDidMount) comp.componentDidMount();
   }
   function route() {
     const key = (location.hash || '').replace('#', '');
-    const r = ROUTES[key] || ROUTES.home;
-    if (r[0] !== currentPage) mount(r[0]);
+    const id = /^(match|player|club)-(.+)$/.exec(key);
+    const r = id ? [id[1], null, id[2]] : ROUTES[key] || ROUTES.home;
+    if (r[0] + '|' + (r[2] || '') !== currentPage) mount(r[0], r[2]);
     const target = r[1] && document.getElementById(r[1]);
-    if (target) { const y = target.getBoundingClientRect().top + window.scrollY - 84; window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    if (target) { const y = target.getBoundingClientRect().top + window.scrollY - (document.querySelector('header').offsetHeight + 16); window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
     else window.scrollTo(0, 0);
   }
   document.addEventListener('click', (e) => {
@@ -108,6 +111,9 @@
     if (h === '#') { e.preventDefault(); return; }
     if (h.charAt(0) === '#' && h === location.hash) { e.preventDefault(); route(); }
   });
-  window.addEventListener('hashchange', route);
-  window.addEventListener('DOMContentLoaded', route);
+  window.addEventListener('DOMContentLoaded', () => {
+    fetch('data.json?v=2').then((x) => { if (!x.ok) throw new Error('data.json: ' + x.status); return x.json(); }).then((raw) => {
+      window.WP = window.createPortal(raw); window.addEventListener('hashchange', route); route();
+    }).catch((e) => { console.error(e); document.getElementById('dc-root').textContent = 'Не вдалося завантажити дані. Оновіть сторінку.'; });
+  });
 })();
